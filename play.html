@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ash wird 30 · Mitspielen</title>
+<meta name="theme-color" content="#14233a">
+<style>
+:root{--navy:#14233a;--navy2:#1d3050;--gold:#c08a3e;--gold2:#e2b56a;--cream:#f6f4ef;--teal:#2a9d8f;--red:#d1495b;--line:#e6e1d6;--A:#d1495b;--B:#2f7dd1;--C:#e0a72e;--D:#2a9d8f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--cream);color:var(--navy)}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#5b6474;margin-bottom:14px}
+.top b{color:var(--navy)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px}
+.dot.on{background:var(--teal)}
+.kick{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:26px 22px;position:relative;overflow:hidden}
+.hero h1{font-size:38px;line-height:1.02;font-weight:900;letter-spacing:-.02em;margin:8px 0}
+.hero p{color:#cfd6e2;font-size:15px}
+.hero .kick{color:var(--gold2)}
+.hero .big{position:absolute;right:-4px;bottom:-30px;font-size:140px;font-weight:900;color:rgba(255,255,255,.07);line-height:1}
+label{display:block;font-weight:700;font-size:15px;margin:24px 0 8px}
+input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);outline:none}
+input:focus{border-color:var(--gold)}
+.btn{display:block;width:100%;margin-top:14px;font:inherit;font-weight:800;font-size:18px;padding:16px;border:0;border-radius:12px;background:var(--gold);color:#fff}
+.btn:disabled{opacity:.45}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:center;margin-top:10px}
+.card .em{font-size:54px;line-height:1}
+.card h2{font-size:26px;font-weight:900;margin:12px 0 6px}
+.card p{color:#5b6474}
+.qno{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
+.qt{font-size:21px;line-height:1.3;font-weight:800;margin-bottom:18px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;font-size:17px;font-weight:700;padding:16px;margin-bottom:10px;border:0;border-radius:14px;color:#fff;min-height:64px}
+.opt i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center}
+.opt.A{background:var(--A)}.opt.B{background:var(--B)}.opt.C{background:var(--C)}.opt.D{background:var(--D)}
+.opt:active{transform:scale(.98)}
+.res{border-radius:18px;padding:26px 22px;text-align:center;color:#fff;margin-top:10px}
+.res.ok{background:var(--teal)}.res.no{background:var(--red)}.res.none{background:#6b7280}
+.res .em{font-size:54px;line-height:1}
+.res h2{font-size:28px;font-weight:900;margin:10px 0 4px}
+.sol{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:16px;margin-top:14px;font-size:15px}
+.sol b{display:block;margin-bottom:4px}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.score div{background:var(--navy);color:#fff;border-radius:14px;padding:14px;text-align:center}
+.score b{display:block;font-size:30px;color:var(--gold2);line-height:1.1}
+.score span{font-size:13px;color:#cfd6e2}
+.me{margin-top:auto;padding-top:18px;text-align:center;font-size:13px;color:#5b6474}
+.link{background:none;border:0;color:#5b6474;text-decoration:underline;font:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span><b>ASH WIRD 30</b> · QUIZ</span><span id="conn"><span class="dot"></span>verbinde…</span></div>
+  <div id="view"></div>
+  <div class="me" id="me"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>window.mqtt||document.write('<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')</script>
+<script src="questions.js"></script>
+<script src="net.js"></script>
+<script>
+{
+const KEY = 'ash30player_' + NET.room;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L = 'ABCD';
+let me; try { me = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!me || !me.id) me = {id: Math.random().toString(36).slice(2, 12), name: '', v: '', ans: {}};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} };
+let st = null, online = false, lastKey = '';
+
+NET.on('state', s => {
+  st = s;
+  if (me.v && s.v !== me.v) { me.ans = {}; } // Host hat ein neues Spiel gestartet
+  me.v = s.v; save();
+  if (me.name && !(s.res && s.res[me.id])) join();
+  render();
+});
+NET.connect(ok => {
+  online = ok;
+  $('conn').innerHTML = ok ? '<span class="dot on"></span>verbunden' : '<span class="dot"></span>verbinde…';
+  if (ok) { NET.send('hello', {}); if (me.name) join(); }
+});
+function join() { NET.send('join', {id: me.id, name: me.name}); }
+
+function render() {
+  const v = $('view');
+  $('me').innerHTML = me.name ? `Du spielst als <b>${esc(me.name)}</b> · <button class="link" id="rename" type="button">Name ändern</button>` : '';
+  const rn = $('rename'); if (rn) rn.onclick = () => { me.name = ''; save(); lastKey = ''; render(); };
+  if (!me.name) {
+    if (lastKey === 'name') return; lastKey = 'name';
+    v.innerHTML = `<div class="hero"><p class="kick">Samstag · 05.12.2026 · Klock 8</p><h1>Who really knows Ash?</h1><p>Gib deinen Namen ein und warte auf die erste Frage.</p><div class="big">30</div></div>
+      <form id="f"><label for="name">Wie heißt du?</label><input id="name" maxlength="30" autocomplete="given-name" placeholder="Dein Name">
+      <button class="btn" id="go" type="submit" disabled>Mitspielen</button></form>`;
+    $('name').oninput = e => $('go').disabled = !e.target.value.trim();
+    $('f').onsubmit = e => { e.preventDefault(); const n = $('name').value.trim(); if (!n) return; me.name = n; save(); join(); lastKey = ''; render(); };
+    return;
+  }
+  if (!st) { setView('wait0', `<div class="card"><div class="em">📡</div><h2>Verbinde…</h2><p>Einen Moment, gleich geht's los.</p></div>`); return; }
+  const r = (st.res && st.res[me.id]) || null;
+  const q = QUESTIONS[st.qi];
+  if (st.ph === 'lobby') {
+    setView('lobby', `<div class="card"><div class="em">🎉</div><h2>Du bist dabei, ${esc(me.name)}!</h2><p>Schau auf den Fernseher. Das Quiz startet gleich.</p></div>`);
+  } else if (st.ph === 'q') {
+    if (me.ans[st.qi] != null) {
+      const k = me.ans[st.qi];
+      setView('sent' + st.qi, `<div class="qno">FRAGE ${st.qi + 1} VON ${st.n}</div><div class="card"><div class="em">🤞</div><h2>Antwort ${L[k]} ist drin</h2><p>Warte, bis Ash die Antworten schließt.</p></div>`);
+    } else {
+      if (setView('q' + st.qi, `<div class="qno">FRAGE ${st.qi + 1} VON ${st.n}</div><p class="qt">${esc(q.q)}</p>` +
+        q.o.map((o, k) => `<button class="opt ${L[k]}" data-k="${k}" type="button"><i>${L[k]}</i><span>${esc(o)}</span></button>`).join(''))) {
+        v.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+      }
+    }
+  } else if (st.ph === 'rev') {
+    const pts = r ? r[2] : -2, mine = me.ans[st.qi];
+    const cls = pts > 0 ? 'ok' : (mine != null ? 'no' : 'none');
+    const head = pts > 0 ? `<div class="em">🎉</div><h2>Richtig!</h2><p>+${pts} Punkte</p>` :
+      mine != null ? `<div class="em">😅</div><h2>Leider falsch</h2><p>Du hattest ${L[mine]}</p>` : `<div class="em">⏰</div><h2>Keine Antwort</h2><p>Zu spät, die Antworten sind zu.</p>`;
+    setView('rev' + st.qi + cls, `<div class="qno">FRAGE ${st.qi + 1} VON ${st.n}</div><div class="res ${cls}">${head}</div>
+      <div class="sol"><b>${L[q.c]}. ${esc(q.o[q.c])}</b>${esc(q.s)}</div>${scoreBox(r)}`);
+  } else if (st.ph === 'st') {
+    setView('st' + st.qi + (r ? r.join() : ''), `<div class="card"><div class="em">📊</div><h2>Zwischenstand</h2><p>Schau auf den Fernseher.</p></div>${scoreBox(r)}`);
+  } else if (st.ph === 'end') {
+    const rank = r ? r[1] : null, medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '🎂';
+    setView('end' + (r ? r.join() : ''), `<div class="card"><div class="em">${medal}</div><h2>${rank ? 'Platz ' + rank : 'Fertig!'}</h2><p>Danke fürs Mitspielen, ${esc(me.name)}! Jetzt gibt's Torte.</p></div>${scoreBox(r)}`);
+  }
+}
+function scoreBox(r) {
+  if (!r) return '';
+  return `<div class="score"><div><b>${r[0]}</b><span>Punkte</span></div><div><b>${r[1]}.</b><span>von ${st.np} Plätzen</span></div></div>`;
+}
+function setView(key, html) { if (key === lastKey) return false; lastKey = key; $('view').innerHTML = html; window.scrollTo(0, 0); return true; }
+function answer(k) {
+  if (!st || st.ph !== 'q' || me.ans[st.qi] != null) return;
+  const qi = st.qi;
+  me.ans[qi] = k; save();
+  const msg = {id: me.id, qi, k};
+  NET.send('answer', msg);
+  setTimeout(() => { if (st && st.ph === 'q' && st.qi === qi) NET.send('answer', msg); }, 2500); // zweiter Versuch, Host ignoriert Doppelte
+  render();
+}
+render();
+}
+</script>
+</body>
+</html>
