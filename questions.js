@@ -57,14 +57,16 @@ const ROUNDS = [
   { t: 'Ash ganz privat', q: [
     { q: 'Welche Sprachen spricht Ash, außer Deutsch?', m: true, o: ['Englisch', 'Luganda', 'Swahili', 'Ein bisschen Spanisch'], c: [0, 1, 3],
       s: 'Englisch, Luganda und ein bisschen Spanisch. Und nein, kein Swahili, auch wenn das alle denken.' },
-    { q: 'Was isst Ash überhaupt nicht gern?', m: true, o: ['Bohnen', 'Pizza', 'Avocado', 'Schokolade'], c: [0, 2],
-      s: 'Bohnen und Avocado. Wer ihm heute was Gutes tun will: Finger weg von der Guacamole.' },
+    { q: 'Was isst Ash überhaupt nicht gern?', m: true, o: ['Bohnen', 'Grüne Bohnen', 'Avocado', 'Senfeier'], c: [0, 2],
+      s: 'Bohnen und Avocado. Grüne Bohnen und Senfeier sind dagegen kein Problem. Und wer ihm heute was Gutes tun will: Finger weg von der Guacamole.' },
     { q: 'Was ist Ashs deutsches Lieblingsessen?', o: ['Currywurst', 'Eisbein', 'Haxe', 'Königsberger Klopse'], c: 2,
       s: 'Haxe! Früher war es Eisbein, aber er ist umgestiegen. Haxe ist einfach besser.' },
     { q: 'Und welches deutsche Essen findet Ash am schlimmsten?', o: ['Tote Oma', 'Kalter Hund', 'Soljanka', 'Alles mit Brot am Abend'], c: 3,
       s: 'Alles, was mit Brot am Abend zu tun hat. Abendbrot ist für ihn kein Abendessen.' },
     { q: 'Was sagen die meisten Freunde über Ash?', o: ['Er kann nicht Nein sagen', 'Er ist nachtragend', 'Er vergisst jeden Geburtstag', 'Er schläft überall ein'], c: 1,
       s: 'Nachtragend. Die meisten wissen es schon, ein paar erfahren es gerade. Also lieber richtig antworten.' },
+    { q: 'Letzte Frage: Wie alt wird Ash heute?', m: true, o: ['29', '30', '31', 'Gefühlt 50, zumindest morgens beim Aufstehen'], c: [1, 3],
+      s: '30, und gefühlt 50, sobald er morgens aufsteht. 30 Fragen für 30 Jahre. Herzlichen Glückwunsch, Ash!' },
   ]},
 ];
 const QUESTIONS = ROUNDS.flatMap(r => r.q.map(q => ({...q, r: r.t})));
