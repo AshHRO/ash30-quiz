@@ -3,66 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ash wird 30 · Mitspielen</title>
-<meta name="theme-color" content="#f4efe6">
+<title>Ash wird 30 · Quiz</title>
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f4efe6;--paper2:#ebe3d5;--ink:#1b2433;--soft:#6b6457;--acc:#c4532d;--ok:#3f7a52;--A:#c4532d;--B:#2f5d8a;--C:#c99325;--D:#4f7a5a}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#111;--soft:#5a5a5a;--mute:#ececec;--ok:#1e7d32;--bad:#c62828}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font:19px/1.4 "Source Sans 3",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+body{font:19px/1.4 "Source Sans 3",Arial,sans-serif;background:#fff;color:var(--ink)}
 [hidden]{display:none!important}
-h1,h2,.qt,.num{font-family:Fraunces,Georgia,serif;font-weight:800;letter-spacing:-.01em}
-.wrap{max-width:540px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 18px) 20px calc(env(safe-area-inset-bottom,0px) + 22px)}
-.top{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--soft);margin-bottom:22px}
-.top b{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--ink)}
-.top b span{color:var(--acc)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:6px}
+h1,h2,.qt,.num{font-family:"Source Serif 4",Georgia,serif;font-weight:700}
+.wrap{max-width:540px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px;font-size:15px;color:var(--soft)}
+.top b{font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;background:var(--bad);margin-right:6px}
 .dot.on{background:var(--ok)}
-h1{font-size:46px;line-height:.98;margin-bottom:14px}
-h1 em{font-style:normal;color:var(--acc)}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);margin-bottom:24px}
+.langs button{font:inherit;font-size:17px;font-weight:700;padding:12px 4px;background:#fff;color:var(--ink);border:0;border-left:2px solid var(--ink)}
+.langs button:first-child{border-left:0}
+.langs button.on{background:var(--ink);color:#fff}
+h1{font-size:42px;line-height:1.04;margin-bottom:12px}
 .lead{font-size:20px;color:var(--soft)}
-label{display:block;font-weight:700;font-size:18px;margin:30px 0 10px}
-input{width:100%;font:inherit;font-size:22px;padding:16px 18px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);outline:none}
-input:focus{border-color:var(--acc)}
-.btn{display:block;width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:21px;padding:18px;border:0;border-radius:10px;background:var(--ink);color:var(--paper)}
-.btn:disabled{opacity:.35}
-.msg{margin-top:8px}
-.msg h2{font-size:38px;line-height:1.05;margin-bottom:10px}
+label{display:block;font-weight:700;font-size:18px;margin:26px 0 10px}
+input{width:100%;font:inherit;font-size:22px;padding:15px 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);outline:none}
+input:focus{outline:3px solid var(--ink);outline-offset:2px}
+.btn{display:block;width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:21px;padding:18px;border:0;background:var(--ink);color:#fff}
+.btn:disabled{opacity:.3}
+.msg h2{font-size:34px;line-height:1.1;margin-bottom:10px}
 .msg p{font-size:20px;color:var(--soft)}
-.round{font-size:16px;font-weight:700;color:var(--acc);margin-bottom:8px;display:flex;justify-content:space-between}
-.round .left{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
-.round .left.low{color:var(--acc)}
-.tbar{height:6px;background:var(--paper2);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.round{font-size:16px;font-weight:700;color:var(--soft);margin-bottom:8px;display:flex;justify-content:space-between}
+.round .left{font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.round .left.low{color:var(--bad)}
+.tbar{height:6px;background:var(--mute);margin-bottom:16px}
 .tbar i{display:block;height:100%;background:var(--ink);width:100%}
-.qt{font-size:29px;line-height:1.15;margin-bottom:22px}
-.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;font-size:21px;font-weight:700;line-height:1.2;padding:18px;margin-bottom:12px;border:0;border-radius:10px;color:#fff;min-height:76px}
-.opt i{font-family:Fraunces,Georgia,serif;font-style:normal;font-size:28px;opacity:.75;flex:none;width:24px}
-.opt.A{background:var(--A)}.opt.B{background:var(--B)}.opt.C{background:var(--C)}.opt.D{background:var(--D)}
-.opt:active{transform:scale(.98)}
-.opt:disabled{opacity:.4}
-.opt .tick{margin-left:auto;font-size:24px;opacity:0}
-.opt.sel{box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ink)}
-.opt.sel .tick{opacity:1}
-.hintm{font-size:17px;font-weight:700;color:var(--acc);margin:-10px 0 16px}
-.verdict{border-left:8px solid var(--soft);padding:6px 0 6px 16px;margin-top:6px}
-.verdict.ok{border-color:var(--ok)}.verdict.no{border-color:var(--acc)}
-.verdict h2{font-size:44px;line-height:1}
-.verdict.ok h2{color:var(--ok)}.verdict.no h2{color:var(--acc)}
+.qt{font-size:27px;line-height:1.2;margin-bottom:18px}
+.hintm{font-size:17px;font-weight:700;margin:-6px 0 14px}
+.opt{display:flex;align-items:stretch;width:100%;text-align:left;font:inherit;font-size:19px;font-weight:600;line-height:1.25;margin-bottom:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);min-height:68px;padding:0}
+.opt i{font-family:"Source Serif 4",Georgia,serif;font-style:normal;font-weight:700;font-size:25px;flex:none;width:54px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff}
+.opt span{padding:13px 14px;display:flex;align-items:center;flex:1}
+.opt .tick{display:flex;align-items:center;padding:0 14px;font-size:22px;visibility:hidden}
+.opt.sel{background:var(--ink);color:#fff}
+.opt.sel i{background:#fff;color:var(--ink)}
+.opt.sel .tick{visibility:visible}
+.opt:active{transform:scale(.99)}
+.opt:disabled{opacity:.35}
+.verdict{padding:20px 18px;color:#fff;background:var(--soft)}
+.verdict.ok{background:var(--ok)}.verdict.no{background:var(--bad)}
+.verdict h2{font-size:38px;line-height:1}
 .verdict p{font-size:20px;margin-top:6px}
-.sol{margin-top:22px;font-size:19px}
-.sol b{display:block;font-size:21px;margin-bottom:4px}
-.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;border-top:2px solid var(--ink);padding-top:16px}
+.sol{margin-top:20px;font-size:19px}
+.sol b{display:block;font-size:20px;margin-bottom:6px;color:var(--ok)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;border-top:2px solid var(--ink);padding-top:14px}
 .score .num{font-size:44px;line-height:1}
 .score span{font-size:16px;color:var(--soft)}
 .me{margin-top:auto;padding-top:24px;text-align:center;font-size:15px;color:var(--soft)}
-.link{background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;font-size:15px}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;font-size:15px;padding:4px 6px;cursor:pointer}
+.link.on{font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><b>Ash wird <span>30</span></b><span id="conn"><span class="dot"></span>verbinde…</span></div>
+  <div class="top"><b>Ash wird 30</b><span id="conn"><span class="dot"></span>…</span></div>
   <div id="view"></div>
   <div class="me" id="me"></div>
 </div>
@@ -76,52 +78,86 @@ const KEY = 'ash30player_' + NET.room;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L = 'ABCD';
+const T = {
+  de: {title: 'Wer kennt Ash am besten?', lead: 'Gib deinen Namen ein. Die Fragen kommen gleich auf dein Handy.', name: 'Dein Name', ph: 'z. B. Norbert', join: 'Mitspielen',
+    wait: ['Einen Moment …', 'Verbindung wird aufgebaut.'], lobby: n => [`Du bist dabei, ${n}.`, 'Schau auf den Fernseher. Gleich geht es los.'],
+    qof: (i, n) => `Frage ${i} von ${n}`, left: s => `noch ${s} s`, multi: 'Mehrere Antworten sind richtig. Tippe alle an, die stimmen.', send: 'Antwort abschicken',
+    sent: x => [`Antwort ${x} ist drin.`, 'Jetzt heißt es warten, bis Ash die Antworten schließt.'], right: ['Richtig.', 'Plus 1 Punkt.'],
+    wrong: x => ['Leider falsch.', `Du hattest ${x}.`], late: ['Zu spät.', 'Diesmal keine Antwort.'], st: ['Zwischenstand', 'Schau auf den Fernseher.'],
+    end: (r, n) => [r ? `Platz ${r}.` : 'Geschafft.', `Danke fürs Mitspielen, ${n}. Jetzt gibt es Torte.`], pts: p => p === 1 ? 'Punkt' : 'Punkte',
+    of: n => `Platz von ${n}`, playing: n => `Du spielst als <b>${n}</b>`, rename: 'Name ändern', on: 'verbunden', off: 'verbinde …'},
+  en: {title: 'Who knows Ash best?', lead: 'Enter your name. The questions will appear on your phone.', name: 'Your name', ph: 'e.g. Norbert', join: 'Join',
+    wait: ['One moment …', 'Connecting.'], lobby: n => [`You're in, ${n}.`, 'Watch the TV. We are starting soon.'],
+    qof: (i, n) => `Question ${i} of ${n}`, left: s => `${s} s left`, multi: 'Several answers are correct. Tap all that apply.', send: 'Send answer',
+    sent: x => [`Answer ${x} is in.`, 'Now wait until Ash closes the answers.'], right: ['Correct.', 'Plus 1 point.'],
+    wrong: x => ['Wrong, sorry.', `You picked ${x}.`], late: ['Too late.', 'No answer this time.'], st: ['Standings', 'Watch the TV.'],
+    end: (r, n) => [r ? `Place ${r}.` : 'Done.', `Thanks for playing, ${n}. Now it's cake time.`], pts: p => p === 1 ? 'point' : 'points',
+    of: n => `place of ${n}`, playing: n => `Playing as <b>${n}</b>`, rename: 'Change name', on: 'connected', off: 'connecting …'},
+  fr: {title: 'Qui connaît Ash le mieux ?', lead: 'Entre ton prénom. Les questions arrivent sur ton téléphone.', name: 'Ton prénom', ph: 'p. ex. Guy', join: 'Jouer',
+    wait: ['Un instant …', 'Connexion en cours.'], lobby: n => [`C'est parti, ${n}.`, 'Regarde la télé. On commence bientôt.'],
+    qof: (i, n) => `Question ${i} sur ${n}`, left: s => `encore ${s} s`, multi: 'Plusieurs réponses sont correctes. Touche toutes les bonnes.', send: 'Envoyer la réponse',
+    sent: x => [`Réponse ${x} envoyée.`, "Attends maintenant qu'Ash ferme les réponses."], right: ['Bonne réponse.', 'Plus 1 point.'],
+    wrong: x => ['Raté.', `Tu avais choisi ${x}.`], late: ['Trop tard.', 'Pas de réponse cette fois.'], st: ['Classement', 'Regarde la télé.'],
+    end: (r, n) => [r ? `Rang ${r}.` : 'Terminé.', `Merci d'avoir joué, ${n}. Place au gâteau !`], pts: p => p === 1 ? 'point' : 'points',
+    of: n => `rang sur ${n}`, playing: n => `Tu joues en tant que <b>${n}</b>`, rename: 'Changer de nom', on: 'connecté', off: 'connexion …'},
+};
 let me; try { me = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+const nav = (navigator.language || 'de').slice(0, 2);
 if (!me || !me.id) me = {id: Math.random().toString(36).slice(2, 12), name: '', v: '', ans: {}};
+if (!T[me.lang]) me.lang = T[nav] ? nav : 'de';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} };
-let st = null, lastKey = '', deadline = 0, total = 60000;
+const t = () => T[me.lang];
+const loc = q => me.lang !== 'de' && q[me.lang] ? Object.assign({}, q, q[me.lang]) : q;
+let st = null, lastKey = '', online = false;
 
 NET.on('state', s => {
   st = s;
   if (me.v && s.v !== me.v) me.ans = {};
   me.v = s.v; save();
-  deadline = s.rem != null ? Date.now() + s.rem : 0;
   if (me.name && !(s.res && s.res[me.id])) join();
   render();
 });
 NET.connect(ok => {
-  $('conn').innerHTML = ok ? '<span class="dot on"></span>verbunden' : '<span class="dot"></span>verbinde…';
+  online = ok; conn();
   if (ok) { NET.send('hello', {}); if (me.name) join(); }
 });
 function join() { NET.send('join', {id: me.id, name: me.name}); }
+function conn() { $('conn').innerHTML = online ? `<span class="dot on"></span>${t().on}` : `<span class="dot"></span>${t().off}`; }
+function setLang(l) { me.lang = l; save(); document.documentElement.lang = l; lastKey = ''; render(); }
 
 const letters = a => (Array.isArray(a) ? a : [a]).map(k => L[k]).join(', ');
-const msg = (h, p) => `<div class="msg"><h2>${h}</h2><p>${p}</p></div>`;
+const msg = ([h, p]) => `<div class="msg"><h2>${h}</h2><p>${p}</p></div>`;
+const langBar = () => `<div class="langs">${['de', 'en', 'fr'].map(l => `<button type="button" data-l="${l}" class="${me.lang === l ? 'on' : ''}">${{de: 'Deutsch', en: 'English', fr: 'Français'}[l]}</button>`).join('')}</div>`;
 function render() {
-  const v = $('view');
-  $('me').innerHTML = me.name ? `Du spielst als <b>${esc(me.name)}</b> · <button class="link" id="rename" type="button">Name ändern</button>` : '';
+  conn();
+  const v = $('view'), tt = t();
+  $('me').innerHTML = (me.name ? `${tt.playing(esc(me.name))} · <button class="link" id="rename" type="button">${tt.rename}</button><br>` : '') +
+    ['de', 'en', 'fr'].map(l => `<button class="link ${me.lang === l ? 'on' : ''}" data-l="${l}" type="button">${l.toUpperCase()}</button>`).join(' ');
+  document.querySelectorAll('#me [data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l));
   const rn = $('rename'); if (rn) rn.onclick = () => { me.name = ''; save(); lastKey = ''; render(); };
   if (!me.name) {
-    if (lastKey === 'name') return; lastKey = 'name';
-    v.innerHTML = `<h1>Wer kennt Ash am <em>besten?</em></h1><p class="lead">Gib deinen Namen ein. Die Fragen kommen gleich auf dein Handy.</p>
-      <form id="f"><label for="name">Dein Name</label><input id="name" maxlength="30" autocomplete="given-name" placeholder="z. B. Norbert">
-      <button class="btn" id="go" type="submit" disabled>Mitspielen</button></form>`;
+    if (!setView('name', langBar() + `<h1>${tt.title}</h1><p class="lead">${tt.lead}</p>
+      <form id="f"><label for="name">${tt.name}</label><input id="name" maxlength="30" autocomplete="given-name" placeholder="${tt.ph}">
+      <button class="btn" id="go" type="submit" disabled>${tt.join}</button></form>`)) return;
+    v.querySelectorAll('.langs [data-l]').forEach(b => b.onclick = () => {
+      const val = $('name').value; setLang(b.dataset.l); $('name').value = val; $('go').disabled = !val.trim();
+    });
     $('name').oninput = e => $('go').disabled = !e.target.value.trim();
     $('f').onsubmit = e => { e.preventDefault(); const n = $('name').value.trim(); if (!n) return; me.name = n; save(); join(); lastKey = ''; render(); };
     return;
   }
-  if (!st) { setView('wait0', msg('Einen Moment …', 'Verbindung wird aufgebaut.')); return; }
+  if (!st) { setView('wait0', msg(tt.wait)); return; }
   const r = (st.res && st.res[me.id]) || null;
-  const q = QUESTIONS[st.qi];
-  const head = `<div class="round"><span>Frage ${st.qi + 1} von ${st.n}</span><span class="left" id="left"></span></div>${deadline ? '<div class="tbar"><i id="tb"></i></div>' : ''}`;
+  const q = st.qi >= 0 ? loc(QUESTIONS[st.qi]) : null;
+  const head = `<div class="round"><span>${q ? tt.qof(st.qi + 1, st.n) : ''}</span><span class="left" id="left"></span></div>${st.dl ? '<div class="tbar"><i id="tb"></i></div>' : ''}`;
   if (st.ph === 'lobby') {
-    setView('lobby', msg(`Du bist dabei, ${esc(me.name)}.`, 'Schau auf den Fernseher. Gleich geht es los.'));
+    setView('lobby', msg(tt.lobby(esc(me.name))));
   } else if (st.ph === 'q') {
     if (me.ans[st.qi] != null) {
-      setView('sent' + st.qi + !!deadline, head + msg(`Antwort ${letters(me.ans[st.qi])} ist drin.`, 'Jetzt heißt es warten, bis Ash die Antworten schließt.'));
-    } else if (setView('q' + st.qi + !!deadline, head + `<p class="qt">${esc(q.q)}</p>` + (q.m ? '<p class="hintm">Mehrere Antworten sind richtig. Tippe alle an, die stimmen.</p>' : '') +
-      q.o.map((o, k) => `<button class="opt ${L[k]}" data-k="${k}" type="button"><i>${L[k]}</i><span>${esc(o)}</span><b class="tick">✓</b></button>`).join('') +
-      (q.m ? '<button class="btn" id="send" type="button" disabled>Antwort abschicken</button>' : ''))) {
+      setView('sent' + st.qi + !!st.dl, head + msg(tt.sent(letters(me.ans[st.qi]))));
+    } else if (setView('q' + st.qi + !!st.dl, head + `<p class="qt">${esc(q.q)}</p>` + (q.m ? `<p class="hintm">${tt.multi}</p>` : '') +
+      q.o.map((o, k) => `<button class="opt" data-k="${k}" type="button"><i>${L[k]}</i><span>${esc(o)}</span><b class="tick">✓</b></button>`).join('') +
+      (q.m ? `<button class="btn" id="send" type="button" disabled>${tt.send}</button>` : ''))) {
       if (q.m) {
         const sel = new Set();
         v.querySelectorAll('.opt').forEach(b => b.onclick = () => { const k = +b.dataset.k; sel.has(k) ? sel.delete(k) : sel.add(k); b.classList.toggle('sel', sel.has(k)); $('send').disabled = !sel.size; });
@@ -131,35 +167,35 @@ function render() {
   } else if (st.ph === 'rev') {
     const pts = r ? r[2] : -2, mine = me.ans[st.qi];
     const cls = pts > 0 ? 'ok' : (mine != null ? 'no' : '');
-    const top = pts > 0 ? `<h2>Richtig.</h2><p>Plus 1 Punkt.</p>` :
-      mine != null ? `<h2>Leider falsch.</h2><p>Du hattest ${letters(mine)}.</p>` : `<h2>Zu spät.</h2><p>Diesmal keine Antwort.</p>`;
-    setView('rev' + st.qi + cls, `<div class="round"><span>Frage ${st.qi + 1} von ${st.n}</span></div><div class="verdict ${cls}">${top}</div>
-      <div class="sol"><b>${(Array.isArray(q.c) ? q.c : [q.c]).map(k => L[k] + '. ' + esc(q.o[k])).join('<br>')}</b>${esc(q.s)}</div>${scoreBox(r)}`);
+    const [h, p] = pts > 0 ? tt.right : mine != null ? tt.wrong(letters(mine)) : tt.late;
+    const cs = Array.isArray(q.c) ? q.c : [q.c];
+    setView('rev' + st.qi + cls + st.sx, `<div class="round"><span>${tt.qof(st.qi + 1, st.n)}</span></div><div class="verdict ${cls}"><h2>${h}</h2><p>${p}</p></div>
+      <div class="sol"><b>${cs.map(k => L[k] + '. ' + esc(q.o[k])).join('<br>')}</b>${st.sx !== false ? esc(q.s) : ''}</div>${scoreBox(r)}`);
   } else if (st.ph === 'st') {
-    setView('st' + st.qi + (r ? r.join() : ''), msg('Zwischenstand', 'Schau auf den Fernseher.') + scoreBox(r));
+    setView('st' + st.qi + (r ? r.join() : ''), msg(tt.st) + scoreBox(r));
   } else if (st.ph === 'end') {
-    const rank = r ? r[1] : null;
-    setView('end' + (r ? r.join() : ''), msg(rank ? `Platz ${rank}.` : 'Geschafft.', `Danke fürs Mitspielen, ${esc(me.name)}. Jetzt gibt es Torte.`) + scoreBox(r));
+    setView('end' + (r ? r.join() : ''), msg(tt.end(r ? r[1] : null, esc(me.name))) + scoreBox(r));
   }
   tickClock();
 }
 function scoreBox(r) {
   if (!r) return '';
-  return `<div class="score"><div><div class="num">${r[0]}</div><span>${r[0] === 1 ? 'Punkt' : 'Punkte'}</span></div><div><div class="num">${r[1]}.</div><span>Platz von ${st.np}</span></div></div>`;
+  const tt = t();
+  return `<div class="score"><div><div class="num">${r[0]}</div><span>${tt.pts(r[0])}</span></div><div><div class="num">${r[1]}.</div><span>${tt.of(st.np)}</span></div></div>`;
 }
-function setView(key, html) { if (key === lastKey) return false; lastKey = key; $('view').innerHTML = html; window.scrollTo(0, 0); return true; }
+function setView(key, html) { key += '|' + me.lang; if (key === lastKey) return false; lastKey = key; $('view').innerHTML = html; window.scrollTo(0, 0); return true; }
 function tickClock() {
   const el = $('left'), tb = $('tb');
-  if (!el || !deadline || !st || st.ph !== 'q') { if (el) el.textContent = ''; return; }
-  const left = Math.max(0, deadline - Date.now()), s = Math.ceil(left / 1000);
-  el.textContent = 'noch ' + s + ' s'; el.classList.toggle('low', left < 10500);
-  if (tb) tb.style.width = (left / total * 100) + '%';
-  if (left <= 0) document.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  if (!el || !st || st.ph !== 'q' || !st.dl) { if (el) el.textContent = ''; return; }
+  const left = Math.max(0, Math.min(60000, st.dl - Date.now())), s = Math.ceil(left / 1000);
+  el.textContent = t().left(s); el.classList.toggle('low', left < 10500);
+  if (tb) tb.style.width = (left / 600) + '%';
+  if (left <= 0) document.querySelectorAll('.opt,#send').forEach(b => b.disabled = true);
 }
 setInterval(tickClock, 250);
 function answer(k) {
   if (!st || st.ph !== 'q' || me.ans[st.qi] != null) return;
-  if (deadline && Date.now() > deadline) return;
+  if (st.dl && Date.now() > st.dl + 500) return;
   const qi = st.qi;
   me.ans[qi] = k; save();
   const m = {id: me.id, qi, k};
@@ -167,6 +203,7 @@ function answer(k) {
   setTimeout(() => { if (st && st.ph === 'q' && st.qi === qi) NET.send('answer', m); }, 2500);
   render();
 }
+document.documentElement.lang = me.lang;
 render();
 }
 </script>

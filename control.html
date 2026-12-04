@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ash wird 30 · Steuerung</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--soft:#5a5a5a;--mute:#ececec;--ok:#1e7d32;--bad:#c62828}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font:18px/1.4 "Source Sans 3",Arial,sans-serif;background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
+h1,h2,.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px;font-size:15px;color:var(--soft)}
+.top b{font-family:"Source Serif 4",Georgia,serif;font-size:19px;color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;background:var(--bad);margin-right:6px}
+.dot.on{background:var(--ok)}
+label.f{display:block;font-weight:700;margin:16px 0 8px}
+input[type=password]{width:100%;font:inherit;font-size:20px;padding:14px;border:2px solid var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{display:block;width:100%;font-weight:700;font-size:22px;padding:20px;border:0;background:var(--ink);color:#fff;margin-top:12px}
+.btn:disabled{opacity:.3}
+.btn2{display:block;width:100%;font-weight:700;font-size:18px;padding:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);margin-top:10px}
+.danger{border-color:var(--bad);color:var(--bad)}
+.danger.armed{background:var(--bad);color:#fff}
+.err{color:var(--bad);font-weight:700;margin-top:10px}
+.phase{font-size:15px;font-weight:700;color:var(--soft);display:flex;justify-content:space-between}
+.phase .clock{font-family:"Source Serif 4",Georgia,serif;font-size:20px;color:var(--ink)}
+.phase .clock.low{color:var(--bad)}
+.q{font-size:24px;line-height:1.2;margin:6px 0 10px}
+.ans{font-size:16px;margin:6px 0}
+.ans li{list-style:none;padding:4px 0;border-bottom:1px solid var(--mute)}
+.ans li.ok{color:var(--ok);font-weight:700}
+.prog{margin:12px 0 4px;font-size:17px}
+.prog b{font-family:"Source Serif 4",Georgia,serif;font-size:26px}
+.track{height:10px;background:var(--mute)}
+.track i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.sw{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--mute);padding:14px 0;font-weight:700}
+.sw input{width:28px;height:28px;accent-color:#111}
+h2{font-size:22px;margin:26px 0 8px;border-top:2px solid var(--ink);padding-top:14px}
+.st div{display:grid;grid-template-columns:36px 1fr auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--mute);font-weight:600}
+.st div span:first-child{font-family:"Source Serif 4",Georgia,serif}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--mute);font-size:16px}
+.hrow small{display:block;color:var(--soft)}
+.hrow button{border:2px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700}
+.muted{color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>Ash wird 30 · Steuerung</b><span id="conn"><span class="dot"></span>verbinde…</span></div>
+
+  <form id="gate" hidden>
+    <h1 style="font-size:34px;line-height:1.05">Quiz steuern</h1>
+    <label class="f" for="pw">Admin-Passwort</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <button class="btn" type="submit">Öffnen</button>
+    <p class="err" id="gerr" hidden>Falsches Passwort.</p>
+  </form>
+
+  <div id="app" hidden>
+    <div id="status"><p class="muted">Warte auf den Fernseher …</p></div>
+    <button class="btn" id="pri" type="button" disabled>…</button>
+    <button class="btn2" id="sec" type="button" hidden></button>
+
+    <div style="margin-top:18px">
+      <label class="sw">Timer 60 Sekunden <input type="checkbox" id="timer"></label>
+      <label class="sw">Erklärung zeigen <input type="checkbox" id="sx"></label>
+    </div>
+
+    <h2>Rangliste</h2>
+    <div class="st" id="st"><p class="muted">Noch keine Punkte.</p></div>
+    <button class="btn2" id="img" type="button">Aktuellen Stand als Bild</button>
+
+    <h2>Frühere Durchläufe</h2>
+    <div id="hist"><p class="muted">Noch keine gespeicherten Durchläufe.</p></div>
+
+    <h2>Neues Spiel</h2>
+    <p class="muted">Das laufende Spiel wird vorher automatisch gespeichert.</p>
+    <button class="btn2 danger" id="reset" type="button">Neues Spiel starten</button>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>window.mqtt||document.write('<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"><\/script>')</script>
+<script src="questions.js"></script>
+<script src="net.js"></script>
+<script src="results.js"></script>
+<script>
+{
+const PASS = '289d033cf1c7a6836a272043a9c788827a4b234272e73d2510179532c73f7a1e';
+const AKEY = 'ash30admin_' + NET.room;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const L = 'ABCD';
+let key = null, st = null, hist = [], online = false, lastTs = 0;
+
+function start(k) {
+  key = k; $('gate').hidden = true; $('app').hidden = false;
+  NET.on('state', s => { st = s; lastTs = Date.now(); render(); });
+  NET.on('hist', h => { hist = Array.isArray(h) ? h : []; renderHist(); });
+  NET.connect(ok => { online = ok; conn(); if (ok) send('ping'); });
+  setInterval(() => { conn(); clock(); }, 500);
+}
+$('gate').onsubmit = async e => {
+  e.preventDefault();
+  const pw = $('pw').value.trim();
+  if (await sha('ash30:' + pw) !== PASS) { $('gerr').hidden = false; return; }
+  const k = (await sha('ash30-cmd:' + pw)).slice(0, 24);
+  try { localStorage.setItem(AKEY, k); } catch (e) {}
+  start(k);
+};
+
+function conn() {
+  const tv = st && Date.now() - lastTs < 40000;
+  $('conn').innerHTML = !online ? '<span class="dot"></span>verbinde…' : tv ? '<span class="dot on"></span>Fernseher verbunden' : '<span class="dot"></span>Fernseher nicht erreichbar';
+}
+let busy = false;
+function send(a, extra) {
+  NET.send('cmd/' + key, Object.assign({a, ph: st ? st.ph : '', qi: st ? st.qi : -1, v: st ? st.v : '', id: Math.random().toString(36).slice(2, 12)}, extra || {}));
+}
+function tap(a) {
+  if (busy || !st) return;
+  busy = true; $('pri').disabled = true; $('sec').disabled = true;
+  send(a);
+  setTimeout(() => { busy = false; render(); }, 900);
+}
+$('pri').onclick = () => { if (st && st.ph === 'end') return image(); tap('next'); };
+$('sec').onclick = () => tap('skip');
+$('timer').onchange = e => send('timer', {val: e.target.checked});
+$('sx').onchange = e => send('sx', {val: e.target.checked});
+let armed = false;
+$('reset').onclick = () => {
+  if (!st) return;
+  if (!armed) { armed = true; $('reset').textContent = 'Wirklich? Nochmal tippen'; $('reset').classList.add('armed');
+    setTimeout(() => { armed = false; $('reset').textContent = 'Neues Spiel starten'; $('reset').classList.remove('armed'); }, 4000); return; }
+  armed = false; $('reset').textContent = 'Neues Spiel starten'; $('reset').classList.remove('armed');
+  send('reset');
+};
+const fileName = t => `Ash30-Quiz-${new Date(t).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.png`;
+function image() {
+  if (!st) return;
+  const meta = `${new Date().toLocaleDateString('de-DE')} · ${st.pl.length} Mitspieler · ` +
+    (st.ph === 'end' ? 'Endergebnis' : st.ph === 'lobby' ? 'nicht gestartet' : `Stand nach Frage ${st.qi + 1}`);
+  RESULTS.show(RESULTS.draw(st.pl, meta), fileName(Date.now()));
+}
+$('img').onclick = image;
+
+function clock() {
+  const el = $('clock'); if (!el || !st) return;
+  if (st.ph !== 'q' || !st.dl) { el.textContent = ''; return; }
+  const left = Math.max(0, st.dl - Date.now()), s = Math.ceil(left / 1000);
+  el.textContent = 'noch ' + s + ' s'; el.classList.toggle('low', left < 10500);
+}
+function render() {
+  conn();
+  if (!st) return;
+  const q = QUESTIONS[st.qi], pri = $('pri'), sec = $('sec');
+  sec.hidden = true; pri.disabled = busy;
+  const cs = q ? (Array.isArray(q.c) ? q.c : [q.c]) : [];
+  let html = '';
+  if (st.ph === 'lobby') {
+    html = `<div class="phase"><span>Warteraum</span></div><p class="q serif">${st.np} ${st.np === 1 ? 'Person ist' : 'Leute sind'} dabei</p>`;
+    pri.textContent = st.np ? 'Quiz starten' : 'Warte auf Mitspieler …'; pri.disabled = busy || !st.np;
+  } else if (st.ph === 'q') {
+    html = `<div class="phase"><span>Frage ${st.qi + 1} von ${st.n} · offen</span><span class="clock" id="clock"></span></div>
+      <p class="q serif">${esc(q.q)}</p>
+      <div class="prog"><b>${st.na}</b> von ${st.np} haben geantwortet</div><div class="track"><i style="width:${st.np ? st.na / st.np * 100 : 0}%"></i></div>`;
+    pri.textContent = 'Antworten schließen';
+  } else if (st.ph === 'rev') {
+    html = `<div class="phase"><span>Frage ${st.qi + 1} von ${st.n} · Auflösung</span></div><p class="q serif">${esc(q.q)}</p>
+      <ul class="ans">${q.o.map((o, k) => `<li class="${cs.includes(k) ? 'ok' : ''}">${L[k]}. ${esc(o)}${cs.includes(k) ? ' ✓' : ''}</li>`).join('')}</ul>
+      <p class="muted">${esc(q.s)}</p>`;
+    pri.textContent = 'Rangliste zeigen';
+    sec.hidden = false; sec.disabled = busy; sec.textContent = st.qi + 1 >= st.n ? 'Gleich zum Endergebnis' : 'Gleich nächste Frage';
+  } else if (st.ph === 'st') {
+    const nq = QUESTIONS[st.qi + 1];
+    html = `<div class="phase"><span>Zwischenstand nach Frage ${st.qi + 1}</span></div>` +
+      (nq ? `<p class="muted" style="margin-top:8px">Als Nächstes: ${esc(nq.q)}</p>` : '');
+    pri.textContent = st.qi + 1 >= st.n ? 'Endergebnis zeigen' : 'Nächste Frage';
+  } else if (st.ph === 'end') {
+    html = `<div class="phase"><span>Endergebnis</span></div><p class="q serif">Das Quiz ist vorbei.</p>`;
+    pri.textContent = 'Ergebnis als Bild'; pri.disabled = false;
+  }
+  $('status').innerHTML = html;
+  $('timer').checked = !!st.timer; $('sx').checked = st.sx !== false;
+  $('st').innerHTML = st.pl && st.pl.length ? st.pl.slice(0, 10).map(p => `<div><span>${p[2]}.</span><span>${esc(p[0])}</span><span>${p[1]}</span></div>`).join('') +
+    (st.pl.length > 10 ? `<p class="muted" style="margin-top:6px">und ${st.pl.length - 10} weitere</p>` : '') : '<p class="muted">Noch keine Mitspieler.</p>';
+  clock();
+}
+function renderHist() {
+  const box = $('hist');
+  if (!hist.length) { box.innerHTML = '<p class="muted">Noch keine gespeicherten Durchläufe.</p>'; return; }
+  box.innerHTML = hist.map((h, i) => `<div class="hrow"><div><b>${new Date(h.t).toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'})} · ${h.s === 'end' ? 'Endergebnis' : 'Abgebrochen nach Frage ' + (h.qi + 1)}</b>
+    <small>${h.pl.length} Mitspieler · Sieger: ${esc(h.pl.filter(p => p[2] === 1).map(p => p[0]).join(', ') || '–')}</small></div><button type="button" data-i="${i}">Bild</button></div>`).join('');
+  box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => {
+    const h = hist[+b.dataset.i];
+    const meta = `${new Date(h.t).toLocaleDateString('de-DE')} · ${h.pl.length} Mitspieler · ${h.s === 'end' ? 'Endergebnis' : 'Stand nach Frage ' + (h.qi + 1)}`;
+    RESULTS.show(RESULTS.draw(h.pl, meta), fileName(h.t));
+  });
+}
+
+let saved = null; try { saved = localStorage.getItem(AKEY); } catch (e) {}
+if (saved) start(saved); else $('gate').hidden = false;
+}
+</script>
+</body>
+</html>
