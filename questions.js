@@ -1,4 +1,4 @@
-// Fragen für das Ash-Quiz. c = Index der richtigen Antwort (0 = A).
+// Fragen für das Ash-Quiz. c = Index der richtigen Antwort (0 = A), bei m: true eine Liste mehrerer richtiger Antworten.
 const ROUNDS = [
   { t: 'Kindheit in Uganda', q: [
     { q: 'Wie schreibt man Ashs richtigen Namen?', o: ['Ashraf Bulwada', 'Ashirafu Bulwadda', 'Ashrafu Bulwadda', 'Ash Bulwadda'], c: 1,
@@ -7,8 +7,8 @@ const ROUNDS = [
       s: 'Kasese, ganz im Westen Ugandas, am Fuß des Ruwenzori-Gebirges.' },
     { q: 'Ash feiert heute genau an seinem 30. Geburtstag. An welchem Wochentag kam er 1996 zur Welt?', o: ['Montag', 'Mittwoch', 'Donnerstag', 'Sonntag'], c: 2,
       s: 'An einem Donnerstag, dem 5. Dezember 1996.' },
-    { q: 'Wie viele Vollgeschwister hat Ash?', o: ['2', '3', '4', '6'], c: 2,
-      s: 'Zwei Brüder und zwei Schwestern. Dazu kommen viele Halbgeschwister, und auf Papas Seite wächst die Liste vermutlich bis heute.' },
+    { q: 'Was stimmt über Ashs Geschwister?', m: true, o: ['Er hat zwei Brüder', 'Er hat zwei Schwestern', 'Er hat einen Zwillingsbruder', 'Er hat viele Halbgeschwister'], c: [0, 1, 3],
+      s: 'Zwei Brüder und zwei Schwestern, dazu viele Halbgeschwister. Auf Papas Seite wächst die Liste vermutlich bis heute. Einen Zwilling gibt es nicht.' },
     { q: 'Womit hat Baby-Ash seine Eltern in den Wahnsinn getrieben?', o: ['Er hat nie geschlafen', 'Er hat wegen allem geweint', 'Er hat alles ausgespuckt', 'Er ist ständig weggelaufen'], c: 1,
       s: 'Hunger: weinen. Satt: weinen. Zu wenig geschlafen: weinen. Zu viel geschlafen: auch weinen.' },
     { q: 'Sein Vater wollte ihn deshalb zur Oma bringen. Warum durfte er doch bleiben?', o: ['Er sagte zum ersten Mal „Papa“', 'Er sammelte die heruntergefallenen Schrauben auf', 'Er hörte plötzlich auf zu weinen', 'Die Oma hat abgelehnt'], c: 1,
@@ -33,16 +33,16 @@ const ROUNDS = [
       s: '„Stopp, ich muss hier eingreifen!“ Der Fahrlehrer stieg aus und räumte den Baum von der Straße. Eigentlich nicht erlaubt.' },
   ]},
   { t: 'Sport, Arbeit & Leben', q: [
-    { q: 'Nur eine Kombination enthält ausschließlich Sportarten, die Ash gemacht hat. Welche?', o: ['Volleyball, Rugby, Tennis, Fußball, Handball', 'Volleyball, Rugby, Tennis, Fußball, Radfahren', 'Volleyball, Basketball, Tennis, Fußball, Radfahren', 'Volleyball, Rugby, Golf, Fußball, Radfahren'], c: 1,
-      s: 'Volleyball, Rugby, Tennis, Fußball und Radfahren. Handball, Basketball und Golf waren die Fallen.' },
+    { q: 'Welche Sportarten hat Ash schon gemacht?', m: true, o: ['Volleyball', 'Rugby', 'Tennis', 'Basketball'], c: [0, 1, 2],
+      s: 'Volleyball, Rugby und Tennis. Fußball und Radfahren kommen noch dazu. Basketball war die Falle.' },
     { q: 'Wie ist Ash in Rostock zum Rugby gekommen?', o: ['Über einen Aushang an der Uni', 'Sein Tennistrainer sagte ab und er kickte mit einem Fremden', 'Über die Volleyballgruppe', 'Bei der Hanse Sail'], c: 1,
       s: 'Der Tennistrainer hatte abgesagt, auf dem Platz kickte jemand einen Ball herum. Ash spielte mit und erfuhr so von der Rugbygruppe.' },
     { q: 'Welcher Zahn ist bei Ash abgebrochen?', o: ['Oben vorne links', 'Oben vorne rechts', 'Unten vorne rechts', 'Ein Backenzahn'], c: 1,
       s: 'Der vordere rechte. Wer genau hinschaut, sieht es.' },
     { q: 'Worum ging es in Ashs Projekt im Masterstudium?', o: ['Ein Windrad im Miniaturformat', 'Eine Ausrichtungsplattform für einen Teilchenbeschleuniger', 'Ein selbstfahrender Roboter', 'Ein Solarboot'], c: 1,
       s: 'Eine Ausrichtungsplattform für einen Teilchenbeschleuniger, zusammen mit Timo, Steven, Emanuel und Mathis. Mit sehr guten Noten.' },
-    { q: 'Was macht Ash beruflich bei Nordex?', o: ['Er klettert auf Windräder und tauscht Rotorblätter', 'Er hört Getrieben zu und findet heraus, warum sie brummen und vibrieren', 'Er verkauft Windparks', 'Er plant die Standorte neuer Windräder'], c: 1,
-      s: 'Schall und Schwingungen von Windkraftgetrieben. Kurz gesagt: Getriebe-Psychologe.' },
+    { q: 'Was gehört zu Ashs Arbeit bei Nordex?', m: true, o: ['Schwingungen an Windkraftanlagen messen', 'Herausfinden, warum Getriebe brummen', 'Rotorblätter streichen', 'Eine Doktorarbeit über Getriebe'], c: [0, 1, 3],
+      s: 'Schall und Schwingungen von Windkraftgetrieben, und genau darüber schreibt er auch seine Doktorarbeit. Streichen muss er zum Glück nichts.' },
     { q: '2026 durfte Ash zum ersten Mal in Deutschland wählen. Was hat er dafür gebaut?', o: ['Ein Wahlplakat', 'Seinen eigenen Wahl-O-Mat, den „WahlKompass MV“', 'Einen Wahl-Podcast', 'Nichts, er hat einfach gewählt'], c: 1,
       s: 'Den WahlKompass MV 2026 mit 70 Thesen und 11 Parteien.' },
     { q: 'Welche Mannschaft trainiert Ash heute?', o: ['Eine Rugby-Jugendmannschaft', 'Eine Volleyballmannschaft in der Landesliga', 'Eine Fußball-Kreisliga', 'Eine Tennis-Damenmannschaft'], c: 1,
