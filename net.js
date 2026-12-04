@@ -25,10 +25,10 @@ const NET = (() => {
     client.on('reconnect', () => onStatus && onStatus(false));
     client.on('offline', () => onStatus && onStatus(false));
     client.on('close', () => onStatus && onStatus(false));
-    client.on('message', (topic, payload) => {
+    client.on('message', (topic, payload, packet) => {
       const t = topic.slice(base.length);
       let data; try { data = JSON.parse(payload.toString()); } catch (e) { return; }
-      handlers[t] && handlers[t](data);
+      handlers[t] && handlers[t](data, packet);
     });
   }
   function on(topic, fn) { handlers[topic] = fn; }

@@ -18,7 +18,10 @@ h1,h2,.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:700}
 .top .name{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:3.2vh;color:var(--ink)}
 .dot{display:inline-block;width:1.1vh;height:1.1vh;background:var(--bad);margin-right:.8vh}
 .dot.on{background:var(--ok)}
-main{min-height:0;display:flex;flex-direction:column;justify-content:center}
+.top .right{display:flex;gap:2.4vw;align-items:center}
+.role{display:flex;gap:1.2vw;align-items:center;color:var(--ink);font-weight:700;font-size:2vh}
+.role button{font-size:2vh;padding:.7vh 1.4vw}
+main{--k:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
 .bar{display:flex;gap:1.4vw;align-items:center;justify-content:flex-end;border-top:.35vh solid var(--ink);padding-top:1.8vh;flex-wrap:wrap}
 button{font:inherit;cursor:pointer;border:0}
 .primary{background:var(--ink);color:#fff;font-weight:700;font-size:2.8vh;padding:1.8vh 3.4vw}
@@ -39,62 +42,62 @@ button{font:inherit;cursor:pointer;border:0}
 .err{color:var(--bad);font-weight:700;margin-top:12px}
 /* lobby */
 .lobby{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:6vw;align-items:center}
-.lobby h1{font-size:13vh;line-height:.95;letter-spacing:-.01em}
-.lobby .sub{font-size:3.6vh;margin:3.5vh 0 3vh;max-width:30ch}
-.count{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:4.6vh;margin-bottom:1.4vh}
-.names{font-size:3vh;line-height:1.5;color:var(--soft);max-height:22vh;overflow:hidden}
+.lobby h1{font-size:calc(13vh*var(--k));line-height:.95;letter-spacing:-.01em}
+.lobby .sub{font-size:calc(3.6vh*var(--k));margin:calc(3.5vh*var(--k)) 0 calc(3vh*var(--k));max-width:30ch}
+.count{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:calc(4.6vh*var(--k));margin-bottom:calc(1.4vh*var(--k))}
+.names{font-size:calc(3vh*var(--k));line-height:1.5;color:var(--soft);max-height:calc(22vh*var(--k));overflow:hidden}
 .names b{color:var(--ink)}
 .qrbox{text-align:center}
-.qr{background:#fff;padding:2.4vh;width:52vh;aspect-ratio:1;border:.45vh solid var(--ink)}
+.qr{background:#fff;padding:calc(2.4vh*var(--k));width:calc(52vh*var(--k));aspect-ratio:1;border:.45vh solid var(--ink)}
 .qr svg{width:100%;height:100%;display:block}
-.qrbox p{font-size:3.4vh;font-weight:700;margin-top:2vh}
-.qrbox small{display:block;font-size:2.4vh;color:var(--soft);margin-top:.6vh}
+.qrbox p{font-size:calc(3.4vh*var(--k));font-weight:700;margin-top:calc(2vh*var(--k))}
+.qrbox small{display:block;font-size:calc(2.4vh*var(--k));color:var(--soft);margin-top:.6vh}
 /* question */
 .qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:4vw}
-.round{font-size:2.8vh;color:var(--soft);font-weight:700}
-.multi{display:inline-block;margin-top:1vh;font-size:2.8vh;font-weight:700;background:var(--ink);color:#fff;padding:.6vh 1.2vw}
-.qtext{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:7.4vh;line-height:1.1;margin:1vh 0 3.6vh;max-width:80vw}
-.corner{display:flex;align-items:center;gap:1.4vw;color:var(--soft);font-size:2vh;text-align:right}
-.corner .qr{width:15vh;padding:.8vh;border-width:.3vh}
-.clock{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:10vh;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);margin-right:2.5vw}
+.round{font-size:calc(2.8vh*var(--k));color:var(--soft);font-weight:700}
+.multi{display:inline-block;margin-top:calc(1vh*var(--k));font-size:calc(2.8vh*var(--k));font-weight:700;background:var(--ink);color:#fff;padding:.6vh 1.2vw}
+.qtext{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:calc(7.4vh*var(--k));line-height:1.1;margin:calc(1vh*var(--k)) 0 calc(3.6vh*var(--k));max-width:80vw}
+.corner{display:flex;align-items:center;gap:1.4vw;color:var(--soft);font-size:calc(2vh*var(--k));text-align:right}
+.corner .qr{width:calc(15vh*var(--k));padding:.8vh;border-width:.3vh}
+.clock{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:calc(10vh*var(--k));line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);margin-right:2.5vw}
 .clock.low{color:var(--bad)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:2.2vh 2vw}
-.opt{border:.45vh solid var(--ink);background:#fff;color:var(--ink);font-size:4.2vh;font-weight:600;line-height:1.15;display:flex;align-items:stretch;min-height:14vh;position:relative;overflow:hidden}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:calc(2.2vh*var(--k)) 2vw}
+.opt{border:.45vh solid var(--ink);background:#fff;color:var(--ink);font-size:calc(4.2vh*var(--k));font-weight:600;line-height:1.15;display:flex;align-items:stretch;min-height:calc(14vh*var(--k));position:relative;overflow:hidden}
 .opt>*{position:relative}
 .opt .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(0,0,0,.16);transition:width .8s ease}
-.opt i{font-style:normal;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:5.6vh;background:var(--ink);color:#fff;width:10vh;flex:none;display:flex;align-items:center;justify-content:center}
-.opt span{padding:2.2vh 2vw;display:flex;align-items:center;flex:1}
-.opt .n{display:flex;align-items:center;padding:0 2vw;font-family:"Source Serif 4",Georgia,serif;font-size:5.6vh}
+.opt i{font-style:normal;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:calc(5.6vh*var(--k));background:var(--ink);color:#fff;width:calc(10vh*var(--k));flex:none;display:flex;align-items:center;justify-content:center}
+.opt span{padding:calc(2.2vh*var(--k)) 2vw;display:flex;align-items:center;flex:1}
+.opt .n{display:flex;align-items:center;padding:0 2vw;font-family:"Source Serif 4",Georgia,serif;font-size:calc(5.6vh*var(--k))}
 .opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.ok i{background:#fff;color:var(--ok)}
 .opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
 .opt.bad i{background:#fff;color:var(--bad)}
-.prog{margin-top:3.6vh;display:grid;grid-template-columns:1fr auto;gap:1.2vh 2vw;align-items:end}
-.prog .lbl{font-size:3.4vh}
-.prog .lbl b{font-family:"Source Serif 4",Georgia,serif;font-size:5vh}
-.track{grid-column:1/-1;height:1.6vh;background:var(--mute);overflow:hidden}
+.prog{margin-top:calc(3.6vh*var(--k));display:grid;grid-template-columns:1fr auto;gap:calc(1.2vh*var(--k)) 2vw;align-items:end}
+.prog .lbl{font-size:calc(3.4vh*var(--k))}
+.prog .lbl b{font-family:"Source Serif 4",Georgia,serif;font-size:calc(5vh*var(--k))}
+.track{grid-column:1/-1;height:calc(1.6vh*var(--k));background:var(--mute);overflow:hidden}
 .track i{display:block;height:100%;background:var(--ink);width:0;transition:width .4s}
-.story{margin-top:3.4vh;font-size:3.8vh;line-height:1.3;max-width:82vw;border-left:.9vh solid var(--ink);padding-left:2vw}
+.story{margin-top:calc(3.4vh*var(--k));font-size:calc(3.8vh*var(--k));line-height:1.3;max-width:82vw;border-left:.9vh solid var(--ink);padding-left:2vw}
 /* standings */
-.big2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:8vh;line-height:1;margin-bottom:4vh}
-.rows{display:flex;flex-direction:column;gap:1.4vh}
-.row{display:grid;grid-template-columns:7vh minmax(0,30vw) minmax(0,1fr) 10vw;align-items:center;gap:1.6vw;font-size:3.8vh;font-weight:700}
+.big2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:calc(8vh*var(--k));line-height:1;margin-bottom:calc(4vh*var(--k))}
+.rows{display:flex;flex-direction:column;gap:calc(1.4vh*var(--k))}
+.row{display:grid;grid-template-columns:calc(7vh*var(--k)) minmax(0,30vw) minmax(0,1fr) 10vw;align-items:center;gap:1.6vw;font-size:calc(3.8vh*var(--k));font-weight:700}
 .row .rk{font-family:"Source Serif 4",Georgia,serif;text-align:right}
 .row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .bg{height:3.4vh;background:var(--mute)}
+.row .bg{height:calc(3.4vh*var(--k));background:var(--mute)}
 .row .bg i{display:block;height:100%;background:var(--ink);transition:width .9s ease}
 .row .pt{text-align:right;font-variant-numeric:tabular-nums}
-.row .up{color:var(--ok);font-size:2.4vh;margin-left:.8vw}
-.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;align-items:end;height:48vh;margin-bottom:3vh}
-.pod{border:.45vh solid var(--ink);padding:3vh 1.6vw;display:flex;flex-direction:column;background:#fff}
+.row .up{color:var(--ok);font-size:calc(2.4vh*var(--k));margin-left:.8vw}
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;align-items:end;height:calc(48vh*var(--k));margin-bottom:calc(3vh*var(--k))}
+.pod{border:.45vh solid var(--ink);padding:calc(3vh*var(--k)) 1.6vw;display:flex;flex-direction:column;background:#fff}
 .pod.p1{height:100%;background:var(--ink);color:#fff}.pod.p2{height:80%}.pod.p3{height:64%}
-.pod .pl{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:9vh;line-height:1}
-.pod .nm{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:5.4vh;line-height:1.05;margin-top:1.4vh;overflow-wrap:anywhere}
-.pod .pt{font-size:3vh;margin-top:.6vh;opacity:.75}
-.rest{columns:3;font-size:2.6vh;color:var(--soft);column-gap:3vw}
+.pod .pl{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:calc(9vh*var(--k));line-height:1}
+.pod .nm{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:calc(5.4vh*var(--k));line-height:1.05;margin-top:calc(1.4vh*var(--k));overflow-wrap:anywhere}
+.pod .pt{font-size:calc(3vh*var(--k));margin-top:.6vh;opacity:.75}
+.rest{columns:3;font-size:calc(2.6vh*var(--k));color:var(--soft);column-gap:3vw}
 .rest div{break-inside:avoid;padding:.3vh 0}
 .rest b{color:var(--ink)}
-.endbtn{margin-top:2vh}
+.endbtn{margin-top:calc(2vh*var(--k))}
 /* history */
 .hist{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:40;padding:4vh}
 .hist .box{background:#fff;border:.45vh solid var(--ink);width:min(900px,92vw);max-height:88vh;overflow:auto;padding:3vh 3vw;font-size:2.4vh}
@@ -115,7 +118,7 @@ button{font:inherit;cursor:pointer;border:0}
   </form>
 </div>
 <div class="app" id="app" hidden>
-  <div class="top"><span class="name">Ash wird 30</span><span id="conn"><span class="dot"></span>verbinde…</span></div>
+  <div class="top"><span class="name">Ash wird 30</span><span class="right"><span class="role" id="role" hidden>Nur Anzeige. Das Spiel läuft auf einem anderen Gerät. <button class="secondary" id="take" type="button">Hier übernehmen</button></span><span id="conn"><span class="dot"></span>verbinde…</span></span></div>
   <main id="main"></main>
   <div class="bar">
     <span class="hint">Leertaste = weiter</span>
@@ -139,20 +142,21 @@ button{font:inherit;cursor:pointer;border:0}
 {
 const PASS = '289d033cf1c7a6836a272043a9c788827a4b234272e73d2510179532c73f7a1e';
 const KEY = 'ash30host_' + NET.room, AKEY = 'ash30admin_' + NET.room, HKEY = 'ash30hist_' + NET.room;
-const DUR = 60000;
+const SV = 2, DUR = 10000, HID = Math.random().toString(36).slice(2, 10);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
 const L = 'ABCD';
 const N = QUESTIONS.length;
 let S = null;
-const fresh = () => ({v: Math.random().toString(36).slice(2, 8), ph: 'lobby', qi: -1, openedAt: 0, deadline: 0,
-  timer: S ? S.timer : false, sx: S ? S.sx !== false : true, players: {}, prevRank: {}, started: 0});
+const fresh = () => ({sv: SV, u: 0, v: Math.random().toString(36).slice(2, 8), ph: 'lobby', qi: -1, openedAt: 0, deadline: 0,
+  timer: S ? !!S.timer : false, sx: S ? S.sx !== false : true, players: {}, prevRank: {}, started: 0});
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-if (!S) S = fresh();
-if (S.sx === undefined) S.sx = true;
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+if (!S || S.sv !== SV) { S = null; S = fresh(); }
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { S.u = Date.now(); store(); };
 let H = []; try { H = JSON.parse(localStorage.getItem(HKEY)) || []; } catch (e) {}
+const saveH = () => { try { localStorage.setItem(HKEY, JSON.stringify(H)); } catch (e) {} };
 
 const pu = new URL('play.html', location.href);
 if (NET.room !== 'ash30-k7q2xm') pu.searchParams.set('r', NET.room);
@@ -161,17 +165,30 @@ const PLAY = pu.toString();
 const qr = qrcode(0, 'M'); qr.addData(PLAY); qr.make();
 const QRSVG = qr.createSvgTag({cellSize: 8, margin: 0, scalable: true});
 
+/* ---------- Geräte ----------
+   Jedes angemeldete Gerät zeigt das Quiz. Genau eines ist das Hauptgerät (host): Es nimmt Namen und Antworten an
+   und speichert den kompletten Spielstand online. Alle anderen (mirror) zeigen nur an und schicken Klicks als Befehle.
+   Ist kein Hauptgerät mehr erreichbar, übernimmt ein anderes Gerät mit dem online gespeicherten Stand. */
+let role = 'wait', since = 0, peer = null, cloud = null, online = false, onlineAt = 0, KC = '', decideT = null, want = null;
+
 /* ---------- login ---------- */
 let started = false;
 function startHost(cmdKey) {
-  if (started) return; started = true;
+  if (started) return; started = true; KC = cmdKey;
   $('gate').hidden = true; $('app').hidden = false;
-  NET.on('cmd/' + cmdKey, onCmd);
+  NET.on('cmd/' + KC, onCmd);
+  NET.on('full/' + KC, onFull);
+  NET.on('echo/' + HID, onEcho);
   NET.connect(ok => {
-    $('conn').innerHTML = ok ? '<span class="dot on"></span>verbunden' : '<span class="dot"></span>verbinde…';
-    if (ok) { publish(); publishHist(); }
+    online = ok; status();
+    if (!ok) return;
+    onlineAt = Date.now();
+    if (role === 'host') role = 'wait';
+    NET.send('hello', {tv: HID});
+    clearTimeout(decideT); decideT = setTimeout(decide, 2500);
   });
-  setInterval(publish, 15000);
+  setInterval(publish, 4000);
+  setInterval(watch, 1000);
   render();
 }
 $('gf').onsubmit = async e => {
@@ -183,6 +200,59 @@ $('gf').onsubmit = async e => {
   startHost(k);
 };
 
+/* ---------- Hauptgerät oder Anzeige ---------- */
+function decide() {
+  if (role !== 'wait' || !online) return;
+  if (peer && Date.now() - peer.at < 10000) becomeMirror(); else becomeHost();
+}
+function becomeHost() {
+  if (cloud && cloud.S && (cloud.S.u || 0) > (S.u || 0)) { S = cloud.S; mergeH(cloud.H); }
+  role = 'host'; since = Date.now(); want = null;
+  // Nach einem Gerätewechsel kurz Zeit lassen, damit Handys verlorene Antworten nachsenden können.
+  if (S.ph === 'q' && S.deadline && S.deadline < Date.now() + 4000) S.deadline = Date.now() + 4000;
+  save(); publish(); publishFull(true); publishHist(); status(); render();
+}
+function becomeMirror() { role = 'mirror'; S.u = 0; if (cloud) adopt(cloud, true); status(); render(); }
+function stepDown() {
+  role = 'mirror'; S.u = 0;
+  clearTimeout(pubT); pubT = null; clearTimeout(fullT); fullT = null;
+  status(); render();
+}
+function clash(hid, hs) {   // zwei Hauptgeräte gleichzeitig: das zuletzt gestartete gewinnt
+  if (hs > since || (hs === since && hid > HID)) stepDown();
+  else { publish(); publishFull(true); }
+}
+function adopt(f, force) {
+  if (!force && (f.S.u || 0) < (S.u || 0)) return;
+  const o = S; S = f.S; store(); mergeH(f.H);
+  if (force || o.ph !== S.ph || o.qi !== S.qi || o.v !== S.v || o.deadline !== S.deadline || o.sx !== S.sx || o.timer !== S.timer || S.ph === 'lobby') render();
+  else updateProgress();
+}
+function mergeH(list) {
+  if (!Array.isArray(list) || !list.length) return;
+  const m = new Map(H.map(h => [h.v, h]));
+  list.forEach(h => { if (h && h.v && (!m.has(h.v) || h.t > m.get(h.v).t)) m.set(h.v, h); });
+  H = [...m.values()].sort((a, b) => b.t - a.t).slice(0, 20); saveH();
+}
+// Übernehmen nur mit nachweislich funktionierender Verbindung: Echo an sich selbst schicken.
+function tryHost(mode) { if (role !== 'mirror' || !online) return; want = {mode, t: Date.now()}; NET.send('echo/' + HID, {t: want.t}); }
+function onEcho(d) {
+  if (!want || !d || d.t !== want.t || Date.now() - d.t > 3000 || role !== 'mirror') return;
+  if (want.mode === 'auto' && peer && Date.now() - peer.at < 10000) { want = null; return; }
+  becomeHost();
+}
+function watch() {
+  status();
+  if (role !== 'mirror' || !online) return;
+  if (want && Date.now() - want.t > 4000) want = null;
+  if (!want && (!peer || Date.now() - peer.at > 10000) && Date.now() - onlineAt > 8000) tryHost('auto');
+}
+function status() {
+  $('conn').innerHTML = online ? '<span class="dot on"></span>verbunden' : '<span class="dot"></span>verbinde…';
+  $('role').hidden = role !== 'mirror';
+}
+$('take').onclick = () => tryHost('take');
+
 /* ---------- scoring ---------- */
 function ranking() {
   const arr = Object.entries(S.players).map(([id, p]) => ({id, name: p.name, score: p.score || 0}));
@@ -192,11 +262,11 @@ function ranking() {
   return arr;
 }
 const corr = q => Array.isArray(q.c) ? q.c : [q.c];
-const picks = a => Array.isArray(a.k) ? a.k : [a.k];
+const picks = a => Array.isArray(a) ? a : [a];
 const isRight = (q, a) => { const c = corr(q), k = picks(a); return k.length === c.length && c.every(x => k.includes(x)); };
 function counts(qi) {
   const c = [0, 0, 0, 0]; let n = 0;
-  for (const p of Object.values(S.players)) { const a = p.ans && p.ans[qi]; if (a) { picks(a).forEach(k => c[k]++); n++; } }
+  for (const p of Object.values(S.players)) { const a = p.ans && p.ans[qi]; if (a != null) { picks(a).forEach(k => c[k]++); n++; } }
   return {c, n};
 }
 function closeQuestion() {
@@ -204,52 +274,80 @@ function closeQuestion() {
   S.prevRank = Object.fromEntries(ranking().map(p => [p.id, p.rank]));
   for (const p of Object.values(S.players)) {
     const a = p.ans && p.ans[S.qi];
-    const pts = a && isRight(q, a) ? 1 : 0;
-    p.last = a ? pts : -1;
+    const pts = a != null && isRight(q, a) ? 1 : 0;
+    p.last = a != null ? pts : -1;
     p.score = (p.score || 0) + pts;
   }
   S.deadline = 0;
 }
 
 /* ---------- network ---------- */
-let pubT = null;
+let pubT = null, pubAt = 0;
 function publish() {
-  if (!started) return;
-  clearTimeout(pubT);
+  if (role !== 'host' || pubT) return;
   pubT = setTimeout(() => {
+    pubT = null;
+    if (role !== 'host') return;
+    pubAt = Date.now();
     const r = ranking(), res = {};
-    r.forEach(p => { res[p.id] = [p.score, p.rank, S.players[p.id].last ?? -2]; });
-    NET.send('state', {v: S.v, ph: S.ph, qi: S.qi, n: N, np: r.length, na: S.ph === 'q' ? counts(S.qi).n : 0,
-      dl: S.ph === 'q' && S.deadline ? S.deadline : 0, timer: S.timer, sx: S.sx, ts: Date.now(),
+    r.forEach(p => { const x = S.players[p.id]; res[p.id] = [p.score, p.rank, x.last ?? -2, S.ph === 'q' && x.ans && x.ans[S.qi] != null ? 1 : 0]; });
+    NET.send('state', {sv: SV, hid: HID, hs: since, v: S.v, ph: S.ph, qi: S.qi, n: N, np: r.length, na: S.ph === 'q' ? counts(S.qi).n : 0,
+      dl: S.ph === 'q' && S.deadline ? S.deadline : 0, dlen: DUR, timer: S.timer, sx: S.sx, ts: Date.now(),
       pl: r.map(p => [p.name, p.score, p.rank]), res}, true);
-  }, 200);
+  }, Math.max(60, 250 - (Date.now() - pubAt)));
 }
-function publishHist() { NET.send('hist', H.slice(0, 5), true); }
+let fullT = null, fullAt = 0;
+function publishFull(now) {
+  if (role !== 'host') return;
+  if (now) { clearTimeout(fullT); fullT = null; }
+  if (fullT) return;
+  fullT = setTimeout(() => {
+    fullT = null;
+    if (role !== 'host') return;
+    fullAt = Date.now();
+    NET.send('full/' + KC, {sv: SV, hid: HID, hs: since, S, H: H.slice(0, 10)}, true);
+  }, now ? 0 : Math.max(0, 1000 - (Date.now() - fullAt)));
+}
+function publishHist() { if (role === 'host') NET.send('hist', H.slice(0, 5), true); }
+NET.on('state', (s, pk) => {
+  if (!s || s.sv !== SV || s.hid === HID || (pk && pk.retain)) return;
+  peer = {hid: s.hid, hs: s.hs, at: Date.now()};
+  if (role === 'host') clash(s.hid, s.hs);
+});
+function onFull(f, pk) {
+  if (!f || f.sv !== SV || !f.S || f.hid === HID) return;
+  if (!cloud || (f.S.u || 0) >= (cloud.S.u || 0)) cloud = f;
+  if (role === 'mirror') adopt(f, false);
+  else if (role === 'host' && !(pk && pk.retain)) clash(f.hid, f.hs);
+}
 NET.on('join', d => {
-  if (!d || !d.id || !d.name) return;
+  if (role !== 'host' || !d || !d.id || !d.name) return;
   const name = String(d.name).trim().slice(0, 30); if (!name) return;
   const p = S.players[d.id];
-  if (!p) S.players[d.id] = {name, score: 0, ans: {}, last: -2};
-  else p.name = name;
-  save(); publish(); if (S.ph === 'lobby') render(); else updateProgress();
+  if (p && p.name === name) { publish(); return; }
+  if (!p) S.players[d.id] = {name, score: 0, ans: {}, last: -2}; else p.name = name;
+  save(); publish(); publishFull(); if (S.ph === 'lobby') render(); else updateProgress();
 });
 NET.on('answer', d => {
-  if (!d || S.ph !== 'q' || d.qi !== S.qi) return;
+  if (role !== 'host' || !d || S.ph !== 'q' || d.qi !== S.qi) return;
   if (S.deadline && Date.now() > S.deadline + 800) return;
   const p = S.players[d.id]; if (!p) return;
   p.ans = p.ans || {};
+  if (p.ans[S.qi] != null) { publish(); return; }
   const ks = Array.isArray(d.k) ? d.k : [d.k];
-  if (p.ans[S.qi] || !ks.length || ks.length > 4 || !ks.every(k => [0, 1, 2, 3].includes(k))) return;
-  p.ans[S.qi] = {k: d.k, t: Date.now() - S.openedAt};
-  save(); updateProgress(); publish();
+  if (!ks.length || ks.length > 4 || !ks.every(k => [0, 1, 2, 3].includes(k))) return;
+  p.ans[S.qi] = Array.isArray(d.k) ? [...new Set(ks)].sort() : d.k;
+  save(); updateProgress(); publish(); publishFull();
 });
-NET.on('hello', () => publish());
+NET.on('hello', d => { if (role !== 'host') return; publish(); if (d && d.tv) publishFull(true); });
 const seen = new Set();
 function onCmd(d) {
-  if (!d || !d.id || seen.has(d.id)) return;
+  if (role !== 'host' || !d || !d.id || seen.has(d.id)) return;
   seen.add(d.id);
-  if (d.a === 'next' && d.ph === S.ph && d.qi === S.qi) next();
-  else if (d.a === 'skip' && d.ph === S.ph && d.qi === S.qi) skip();
+  const same = d.ph === S.ph && d.qi === S.qi;
+  if (d.a === 'next' && same) next();
+  else if (d.a === 'skip' && same) skip();
+  else if (d.a === 'cd' && same) countdown();
   else if (d.a === 'timer') setTimer(!!d.val);
   else if (d.a === 'sx') setSx(!!d.val);
   else if (d.a === 'reset' && d.v === S.v) doReset();
@@ -262,9 +360,7 @@ function archive(status) {
   if (H.some(h => h.v === S.v && h.s === 'end')) return;
   H = H.filter(h => h.v !== S.v);
   H.unshift({v: S.v, t: Date.now(), s: status, qi: S.qi, n: N, pl: ranking().map(p => [p.name, p.score, p.rank])});
-  H = H.slice(0, 20);
-  try { localStorage.setItem(HKEY, JSON.stringify(H)); } catch (e) {}
-  publishHist();
+  H = H.slice(0, 20); saveH(); publishHist();
 }
 const when = t => new Date(t).toLocaleString('de-DE', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
 const metaOf = h => `${new Date(h.t).toLocaleDateString('de-DE')} · ${h.pl.length} Mitspieler · ` +
@@ -287,56 +383,69 @@ function showHist() {
 $('histBtn').onclick = showHist;
 
 /* ---------- flow ---------- */
+// Auf dem Hauptgerät direkt ausführen, auf einem Anzeige-Gerät als Befehl ans Hauptgerät schicken.
+function act(a, extra) {
+  if (role === 'host') {
+    if (a === 'next') next(); else if (a === 'skip') skip(); else if (a === 'cd') countdown();
+    else if (a === 'timer') setTimer(!!extra.val); else if (a === 'sx') setSx(!!extra.val); else if (a === 'reset') doReset();
+  } else if (role === 'mirror') {
+    NET.send('cmd/' + KC, Object.assign({a, ph: S.ph, qi: S.qi, v: S.v, id: Math.random().toString(36).slice(2, 12)}, extra || {}));
+  }
+}
+const changed = () => { save(); publish(); publishFull(true); };
 function next() {
   if (S.ph === 'lobby') { if (!Object.keys(S.players).length) return; S.qi = 0; S.started = Date.now(); openQ(); }
   else if (S.ph === 'q') { closeQuestion(); S.ph = 'rev'; }
   else if (S.ph === 'rev') { S.ph = 'st'; }
-  else if (S.ph === 'st') { if (S.qi + 1 >= N) { S.ph = 'end'; save(); archive('end'); } else { S.qi++; openQ(); } }
+  else if (S.ph === 'st') { if (S.qi + 1 >= N) { S.ph = 'end'; archive('end'); } else { S.qi++; openQ(); } }
   else return;
-  save(); publish(); render();
+  changed(); render();
 }
 function skip() {
   if (S.ph !== 'rev') return;
-  if (S.qi + 1 >= N) { S.ph = 'end'; save(); archive('end'); } else { S.qi++; openQ(); }
-  save(); publish(); render();
+  if (S.qi + 1 >= N) { S.ph = 'end'; archive('end'); } else { S.qi++; openQ(); }
+  changed(); render();
 }
 function openQ() {
   S.ph = 'q'; S.openedAt = Date.now(); S.deadline = S.timer ? S.openedAt + DUR : 0;
   for (const p of Object.values(S.players)) p.last = -2;
 }
+function countdown() {
+  if (S.ph !== 'q' || S.deadline) return;
+  S.deadline = Date.now() + DUR; changed(); render();
+}
 function setTimer(on) {
   S.timer = on;
   if (S.ph === 'q') S.deadline = on ? Date.now() + DUR : 0;
-  save(); publish(); if (S.ph === 'q') render(); else bar();
+  changed(); if (S.ph === 'q') render(); else bar();
 }
-function setSx(on) { S.sx = on; save(); publish(); if (S.ph === 'rev') render(); else bar(); }
+function setSx(on) { S.sx = on; changed(); if (S.ph === 'rev') render(); else bar(); }
 function doReset() {
   archive(S.ph === 'end' ? 'end' : 'abgebrochen');
-  S = fresh(); save(); publish(); render();
+  S = fresh(); changed(); render();
 }
-$('pri').onclick = next;
-$('sec').onclick = skip;
-$('timer').onclick = () => setTimer(!S.timer);
-$('sx').onchange = e => setSx(e.target.checked);
+$('pri').onclick = () => { if (S.ph === 'end') imageOf(currentEntry()); else act('next'); };
+$('sec').onclick = () => act(S.ph === 'q' ? 'cd' : 'skip');
+$('timer').onclick = () => act('timer', {val: !S.timer});
+$('sx').onchange = e => act('sx', {val: e.target.checked});
 document.addEventListener('keydown', e => {
   if (!started || !$('hist').hidden || e.target.tagName === 'INPUT') return;
-  if (e.code === 'Space' || e.code === 'ArrowRight') { e.preventDefault(); next(); }
+  if (e.code === 'Space' || e.code === 'ArrowRight') { e.preventDefault(); if (S.ph !== 'end') act('next'); }
 });
 let armed = false;
 $('reset').onclick = () => {
   if (!armed) { armed = true; $('reset').textContent = 'Wirklich neu starten? Nochmal klicken'; $('reset').classList.add('on');
     setTimeout(() => { armed = false; $('reset').textContent = 'Neues Spiel'; $('reset').classList.remove('on'); }, 4000); return; }
   armed = false; $('reset').textContent = 'Neues Spiel'; $('reset').classList.remove('on');
-  doReset();
+  act('reset');
 };
 
 /* ---------- views ---------- */
 let tick = null;
-const mmss = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 function bar() {
-  $('timer').textContent = 'Timer: ' + (S.timer ? '60 Sekunden' : 'aus');
-  $('timer').classList.toggle('on', S.timer);
-  $('sx').checked = S.sx;
+  $('timer').textContent = 'Timer: ' + (S.timer ? '10 Sekunden' : 'aus');
+  $('timer').classList.toggle('on', !!S.timer);
+  $('sx').checked = S.sx !== false;
 }
 function render() {
   clearInterval(tick); bar();
@@ -356,7 +465,7 @@ function render() {
       <div class="corner">${!rev && S.deadline ? '<div class="clock" id="clock"></div>' : ''}<span>Noch nicht dabei?<br>Jetzt scannen</span><div class="qr">${QRSVG}</div></div></div>
       <div class="qtext">${esc(q.q)}</div>
       <div class="opts">${q.o.map((o, k) => `<div class="opt ${rev ? (corr(q).includes(k) ? 'ok' : 'bad') : ''}"><div class="fill" id="f${k}"></div><i>${L[k]}</i><span>${esc(o)}</span>${rev ? `<b class="n">${c[k]}</b>` : ''}</div>`).join('')}</div>
-      ${rev ? (S.sx ? `<p class="story">${esc(q.s)}</p>` : '') :
+      ${rev ? (S.sx !== false ? `<p class="story">${esc(q.s)}</p>` : '') :
       `<div class="prog"><div class="lbl"><b id="na">${n}</b> von <span id="np">${np}</span> haben geantwortet</div><div class="lbl" id="tm"></div><div class="track"><i id="pb"></i></div></div>`}`;
     if (rev) {
       requestAnimationFrame(() => q.o.forEach((_, k) => { $('f' + k).style.width = (n ? c[k] / n * 100 : 0) + '%'; }));
@@ -364,12 +473,13 @@ function render() {
       sec.hidden = false; sec.textContent = S.qi + 1 >= N ? 'Zum Endergebnis' : 'Gleich nächste Frage';
     } else {
       pri.textContent = 'Antworten schließen';
+      if (!S.deadline) { sec.hidden = false; sec.textContent = 'Noch 10 Sekunden'; }
       updateProgress();
       const upd = () => {
         if (S.deadline) {
           const left = S.deadline - Date.now(), cl = $('clock');
-          if (cl) { cl.textContent = mmss(Math.max(0, left)); cl.classList.toggle('low', left < 10500); }
-          if (left <= 0) { next(); return; }
+          if (cl) { cl.textContent = Math.ceil(Math.max(0, left) / 1000); cl.classList.toggle('low', left < 3500); }
+          if (left <= 0) { if (role === 'host') next(); return; }
         } else { const t = $('tm'); if (t) t.textContent = Math.floor((Date.now() - S.openedAt) / 1000) + ' s'; }
       };
       upd(); tick = setInterval(upd, 250);
@@ -390,11 +500,22 @@ function render() {
       <div class="podium">${pod(b, 'p2')}${pod(a, 'p1')}${pod(c, 'p3')}</div>
       <div class="rest">${r.slice(3).map(p => `<div><b>${p.rank}.</b> ${esc(p.name)} · ${p.score}</div>`).join('')}</div>`;
     pri.textContent = 'Ergebnis als Bild';
-    pri.onclick = () => imageOf(currentEntry());
-    return;
   }
-  pri.onclick = next;
+  fit();
 }
+// Inhalt verkleinern, wenn er auf diesem Bildschirm (Tablet, 4:3-Beamer) nicht ganz passt.
+function fit() {
+  const m = $('main'); let k = 1;
+  m.style.setProperty('--k', '1');
+  for (let i = 0; i < 6; i++) {
+    let h = 0;
+    for (const e of m.children) { const cs = getComputedStyle(e); h += e.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom); }
+    if (h <= m.clientHeight) break;
+    k *= Math.max(0.6, m.clientHeight / h * 0.98); m.style.setProperty('--k', k.toFixed(3));
+  }
+}
+window.addEventListener('resize', fit);
+if (document.fonts) document.fonts.ready.then(fit);
 function updateProgress() {
   if (S.ph !== 'q') return;
   const {n} = counts(S.qi), np = Object.keys(S.players).length;

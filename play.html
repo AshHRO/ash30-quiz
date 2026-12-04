@@ -111,6 +111,7 @@ const loc = q => me.lang !== 'de' && q[me.lang] ? Object.assign({}, q, q[me.lang
 let st = null, lastKey = '', online = false;
 
 NET.on('state', s => {
+  if (!s || s.sv !== 2) return;   // Reste der alten Version ignorieren
   st = s;
   if (me.v && s.v !== me.v) me.ans = {};
   me.v = s.v; save();
@@ -187,22 +188,33 @@ function setView(key, html) { key += '|' + me.lang; if (key === lastKey) return 
 function tickClock() {
   const el = $('left'), tb = $('tb');
   if (!el || !st || st.ph !== 'q' || !st.dl) { if (el) el.textContent = ''; return; }
-  const left = Math.max(0, Math.min(60000, st.dl - Date.now())), s = Math.ceil(left / 1000);
-  el.textContent = t().left(s); el.classList.toggle('low', left < 10500);
-  if (tb) tb.style.width = (left / 600) + '%';
+  const total = st.dlen || 10000, left = Math.max(0, Math.min(total, st.dl - Date.now())), s = Math.ceil(left / 1000);
+  el.textContent = t().left(s); el.classList.toggle('low', left < 3500);
+  if (tb) tb.style.width = (left / total * 100) + '%';
   if (left <= 0) document.querySelectorAll('.opt,#send').forEach(b => b.disabled = true);
 }
 setInterval(tickClock, 250);
 function answer(k) {
   if (!st || st.ph !== 'q' || me.ans[st.qi] != null) return;
   if (st.dl && Date.now() > st.dl + 500) return;
-  const qi = st.qi;
-  me.ans[qi] = k; save();
-  const m = {id: me.id, qi, k};
-  NET.send('answer', m);
-  setTimeout(() => { if (st && st.ph === 'q' && st.qi === qi) NET.send('answer', m); }, 2500);
+  me.ans[st.qi] = k; save();
+  sendAns();
   render();
 }
+let lastSend = 0;
+function sendAns() {
+  if (!st || st.ph !== 'q' || me.ans[st.qi] == null) return;
+  lastSend = Date.now();
+  NET.send('answer', {id: me.id, qi: st.qi, k: me.ans[st.qi]});
+}
+// Nachsenden, bis der Quiz-Bildschirm die Antwort bestätigt (schlechtes Netz, Gerätewechsel).
+setInterval(() => {
+  if (!st || st.ph !== 'q' || me.ans[st.qi] == null || Date.now() - lastSend < 2500) return;
+  if (st.dl && Date.now() > st.dl + 500) return;
+  const r = st.res && st.res[me.id];
+  if (r && r[3]) return;
+  sendAns();
+}, 1000);
 document.documentElement.lang = me.lang;
 render();
 }

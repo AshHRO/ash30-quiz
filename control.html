@@ -48,6 +48,8 @@ h2{font-size:22px;margin:26px 0 8px;border-top:2px solid var(--ink);padding-top:
 .hrow small{display:block;color:var(--soft)}
 .hrow button{border:2px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700}
 .muted{color:var(--soft);font-size:15px}
+.off{border:3px solid var(--bad);padding:14px 16px;margin-bottom:18px;font-size:17px}
+.off b{display:block;font-size:19px;color:var(--bad);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -63,12 +65,13 @@ h2{font-size:22px;margin:26px 0 8px;border-top:2px solid var(--ink);padding-top:
   </form>
 
   <div id="app" hidden>
-    <div id="status"><p class="muted">Warte auf den Fernseher …</p></div>
+    <div class="off" id="off" hidden><b>Der Quiz-Bildschirm ist auf keinem Gerät offen.</b>Öffne <span id="tvurl"></span> auf dem Laptop oder Tablet und gib dort das Passwort ein. Dieses Handy ist nur die Fernbedienung.</div>
+    <div id="status"><p class="muted">Warte auf den Quiz-Bildschirm …</p></div>
     <button class="btn" id="pri" type="button" disabled>…</button>
     <button class="btn2" id="sec" type="button" hidden></button>
 
     <div style="margin-top:18px">
-      <label class="sw">Timer 60 Sekunden <input type="checkbox" id="timer"></label>
+      <label class="sw">Timer 10 Sekunden ab Fragestart <input type="checkbox" id="timer"></label>
       <label class="sw">Erklärung zeigen <input type="checkbox" id="sx"></label>
     </div>
 
@@ -96,14 +99,21 @@ const AKEY = 'ash30admin_' + NET.room;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
-const L = 'ABCD';
-let key = null, st = null, hist = [], online = false, lastTs = 0;
+const L = 'ABCD', SV = 2;
+let key = null, st = null, hist = [], online = false, onlineAt = 0, lastLive = 0;
+const tv = new URL('./', location.href);
+['r', 'b'].forEach(k => { const x = new URLSearchParams(location.search).get(k); if (x) tv.searchParams.set(k, x); });
+$('tvurl').textContent = tv.toString().replace(/^https?:\/\//, '');
 
 function start(k) {
   key = k; $('gate').hidden = true; $('app').hidden = false;
-  NET.on('state', s => { st = s; lastTs = Date.now(); render(); });
+  NET.on('state', (s, pk) => {
+    if (!s || s.sv !== SV) return;            // Reste der alten Version ignorieren
+    st = s; if (!(pk && pk.retain)) lastLive = Date.now();
+    render();
+  });
   NET.on('hist', h => { hist = Array.isArray(h) ? h : []; renderHist(); });
-  NET.connect(ok => { online = ok; conn(); if (ok) send('ping'); });
+  NET.connect(ok => { online = ok; if (ok) onlineAt = Date.now(); conn(); if (ok) send('ping'); });
   setInterval(() => { conn(); clock(); }, 500);
 }
 $('gate').onsubmit = async e => {
@@ -116,8 +126,9 @@ $('gate').onsubmit = async e => {
 };
 
 function conn() {
-  const tv = st && Date.now() - lastTs < 40000;
-  $('conn').innerHTML = !online ? '<span class="dot"></span>verbinde…' : tv ? '<span class="dot on"></span>Fernseher verbunden' : '<span class="dot"></span>Fernseher nicht erreichbar';
+  const live = Date.now() - lastLive < 20000;
+  $('conn').innerHTML = !online ? '<span class="dot"></span>verbinde…' : live ? '<span class="dot on"></span>Quiz-Bildschirm verbunden' : '<span class="dot"></span>Quiz-Bildschirm nicht offen';
+  $('off').hidden = !online || live || Date.now() - onlineAt < 4000;
 }
 let busy = false;
 function send(a, extra) {
@@ -130,7 +141,7 @@ function tap(a) {
   setTimeout(() => { busy = false; render(); }, 900);
 }
 $('pri').onclick = () => { if (st && st.ph === 'end') return image(); tap('next'); };
-$('sec').onclick = () => tap('skip');
+$('sec').onclick = () => tap(st && st.ph === 'q' ? 'cd' : 'skip');
 $('timer').onchange = e => send('timer', {val: e.target.checked});
 $('sx').onchange = e => send('sx', {val: e.target.checked});
 let armed = false;
@@ -154,7 +165,7 @@ function clock() {
   const el = $('clock'); if (!el || !st) return;
   if (st.ph !== 'q' || !st.dl) { el.textContent = ''; return; }
   const left = Math.max(0, st.dl - Date.now()), s = Math.ceil(left / 1000);
-  el.textContent = 'noch ' + s + ' s'; el.classList.toggle('low', left < 10500);
+  el.textContent = 'noch ' + s + ' s'; el.classList.toggle('low', left < 3500);
 }
 function render() {
   conn();
@@ -171,6 +182,7 @@ function render() {
       <p class="q serif">${esc(q.q)}</p>
       <div class="prog"><b>${st.na}</b> von ${st.np} haben geantwortet</div><div class="track"><i style="width:${st.np ? st.na / st.np * 100 : 0}%"></i></div>`;
     pri.textContent = 'Antworten schließen';
+    if (!st.dl) { sec.hidden = false; sec.disabled = busy; sec.textContent = 'Noch 10 Sekunden'; }
   } else if (st.ph === 'rev') {
     html = `<div class="phase"><span>Frage ${st.qi + 1} von ${st.n} · Auflösung</span></div><p class="q serif">${esc(q.q)}</p>
       <ul class="ans">${q.o.map((o, k) => `<li class="${cs.includes(k) ? 'ok' : ''}">${L[k]}. ${esc(o)}${cs.includes(k) ? ' ✓' : ''}</li>`).join('')}</ul>
