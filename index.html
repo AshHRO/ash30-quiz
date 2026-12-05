@@ -263,7 +263,13 @@ function ranking() {
 }
 const corr = q => Array.isArray(q.c) ? q.c : [q.c];
 const picks = a => Array.isArray(a) ? a : [a];
-const isRight = (q, a) => { const c = corr(q), k = picks(a); return k.length === c.length && c.every(x => k.includes(x)); };
+// Punkte: eine Antwort = 1 Punkt. Mehrere richtige: jede richtige +1, jede falsche -1, nie unter 0.
+const points = (q, a) => {
+  const c = corr(q), k = picks(a);
+  if (!q.m) return k.length === 1 && c.includes(k[0]) ? 1 : 0;
+  const good = k.filter(x => c.includes(x)).length;
+  return Math.max(0, good - (k.length - good));
+};
 function counts(qi) {
   const c = [0, 0, 0, 0]; let n = 0;
   for (const p of Object.values(S.players)) { const a = p.ans && p.ans[qi]; if (a != null) { picks(a).forEach(k => c[k]++); n++; } }
@@ -274,7 +280,7 @@ function closeQuestion() {
   S.prevRank = Object.fromEntries(ranking().map(p => [p.id, p.rank]));
   for (const p of Object.values(S.players)) {
     const a = p.ans && p.ans[S.qi];
-    const pts = a != null && isRight(q, a) ? 1 : 0;
+    const pts = a != null ? points(q, a) : 0;
     p.last = a != null ? pts : -1;
     p.score = (p.score || 0) + pts;
   }
@@ -290,7 +296,7 @@ function publish() {
     if (role !== 'host') return;
     pubAt = Date.now();
     const r = ranking(), res = {};
-    r.forEach(p => { const x = S.players[p.id]; res[p.id] = [p.score, p.rank, x.last ?? -2, S.ph === 'q' && x.ans && x.ans[S.qi] != null ? 1 : 0]; });
+    r.forEach(p => { const x = S.players[p.id]; res[p.id] = [p.score, p.rank, x.last ?? -2, S.ph === 'q' && x.ans && x.ans[S.qi] != null ? ((x.ansN && x.ansN[S.qi]) || 1) : 0]; });
     NET.send('state', {sv: SV, hid: HID, hs: since, v: S.v, ph: S.ph, qi: S.qi, n: N, np: r.length, na: S.ph === 'q' ? counts(S.qi).n : 0,
       dl: S.ph === 'q' && S.deadline ? S.deadline : 0, dlen: DUR, timer: S.timer, sx: S.sx, ts: Date.now(),
       pl: r.map(p => [p.name, p.score, p.rank]), res}, true);
@@ -332,11 +338,13 @@ NET.on('answer', d => {
   if (role !== 'host' || !d || S.ph !== 'q' || d.qi !== S.qi) return;
   if (S.deadline && Date.now() > S.deadline + 800) return;
   const p = S.players[d.id]; if (!p) return;
-  p.ans = p.ans || {};
-  if (p.ans[S.qi] != null) { publish(); return; }
+  p.ans = p.ans || {}; p.ansN = p.ansN || {};
+  const n = +d.n || 1;                                  // Antworten dürfen geändert werden, die neueste zählt
+  if (p.ans[S.qi] != null && n <= (p.ansN[S.qi] || 1)) { publish(); return; }
   const ks = Array.isArray(d.k) ? d.k : [d.k];
   if (!ks.length || ks.length > 4 || !ks.every(k => [0, 1, 2, 3].includes(k))) return;
   p.ans[S.qi] = Array.isArray(d.k) ? [...new Set(ks)].sort() : d.k;
+  p.ansN[S.qi] = n;
   save(); updateProgress(); publish(); publishFull();
 });
 NET.on('hello', d => { if (role !== 'host') return; publish(); if (d && d.tv) publishFull(true); });
@@ -461,7 +469,7 @@ function render() {
     pri.textContent = np ? 'Quiz starten' : 'Warte auf Mitspieler…'; pri.disabled = !np;
   } else if (S.ph === 'q' || S.ph === 'rev') {
     const q = QUESTIONS[S.qi], rev = S.ph === 'rev', {c, n} = counts(S.qi);
-    m.innerHTML = `<div class="qhead"><div><div class="round">Frage ${S.qi + 1} von ${N} · ${esc(q.r)}</div>${q.m ? '<div class="multi">Mehrere Antworten richtig</div>' : ''}</div>
+    m.innerHTML = `<div class="qhead"><div><div class="round">Frage ${S.qi + 1} von ${N} · ${esc(q.r)}</div>${q.m ? '<div class="multi">Mehrere Antworten richtig · jede richtige +1, jede falsche −1</div>' : ''}</div>
       <div class="corner">${!rev && S.deadline ? '<div class="clock" id="clock"></div>' : ''}<span>Noch nicht dabei?<br>Jetzt scannen</span><div class="qr">${QRSVG}</div></div></div>
       <div class="qtext">${esc(q.q)}</div>
       <div class="opts">${q.o.map((o, k) => `<div class="opt ${rev ? (corr(q).includes(k) ? 'ok' : 'bad') : ''}"><div class="fill" id="f${k}"></div><i>${L[k]}</i><span>${esc(o)}</span>${rev ? `<b class="n">${c[k]}</b>` : ''}</div>`).join('')}</div>

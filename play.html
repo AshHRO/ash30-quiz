@@ -38,7 +38,9 @@ input:focus{outline:3px solid var(--ink);outline-offset:2px}
 .tbar{height:6px;background:var(--mute);margin-bottom:16px}
 .tbar i{display:block;height:100%;background:var(--ink);width:100%}
 .qt{font-size:27px;line-height:1.2;margin-bottom:18px}
-.hintm{font-size:17px;font-weight:700;margin:-6px 0 14px}
+.hintm{font-size:17px;font-weight:700;line-height:1.3;margin:-4px 0 14px;padding:11px 13px;background:var(--ink);color:#fff}
+.state{margin-top:12px;font-size:17px;color:var(--soft)}
+.state b{color:var(--ink)}
 .opt{display:flex;align-items:stretch;width:100%;text-align:left;font:inherit;font-size:19px;font-weight:600;line-height:1.25;margin-bottom:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);min-height:68px;padding:0}
 .opt i{font-family:"Source Serif 4",Georgia,serif;font-style:normal;font-weight:700;font-size:25px;flex:none;width:54px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff}
 .opt span{padding:13px 14px;display:flex;align-items:center;flex:1}
@@ -49,7 +51,7 @@ input:focus{outline:3px solid var(--ink);outline-offset:2px}
 .opt:active{transform:scale(.99)}
 .opt:disabled{opacity:.35}
 .verdict{padding:20px 18px;color:#fff;background:var(--soft)}
-.verdict.ok{background:var(--ok)}.verdict.no{background:var(--bad)}
+.verdict.ok{background:var(--ok)}.verdict.no{background:var(--bad)}.verdict.part{background:#a35f00}
 .verdict h2{font-size:38px;line-height:1}
 .verdict p{font-size:20px;margin-top:6px}
 .sol{margin-top:20px;font-size:19px}
@@ -81,22 +83,25 @@ const L = 'ABCD';
 const T = {
   de: {title: 'Wer kennt Ash am besten?', lead: 'Gib deinen Namen ein. Die Fragen kommen gleich auf dein Handy.', name: 'Dein Name', ph: 'z. B. Norbert', join: 'Mitspielen',
     wait: ['Einen Moment …', 'Verbindung wird aufgebaut.'], lobby: n => [`Du bist dabei, ${n}.`, 'Schau auf den Fernseher. Gleich geht es los.'],
-    qof: (i, n) => `Frage ${i} von ${n}`, left: s => `noch ${s} s`, multi: 'Mehrere Antworten sind richtig. Tippe alle an, die stimmen.', send: 'Antwort abschicken',
-    sent: x => [`Antwort ${x} ist drin.`, 'Jetzt heißt es warten, bis Ash die Antworten schließt.'], right: ['Richtig.', 'Plus 1 Punkt.'],
+    qof: (i, n) => `Frage ${i} von ${n}`, left: s => `noch ${s} s`, multi: 'Mehrere Antworten richtig! Tippe alle an, die stimmen. Jede richtige gibt 1 Punkt, jede falsche kostet 1.', send: 'Antwort abschicken', change: 'Antwort ändern',
+    yours: x => `Deine Antwort: ${x}`, arrived: '· angekommen ✓', sending: '· wird gesendet …', canChange: 'Ändern geht, bis die Antworten geschlossen werden.',
+    sent: x => [`Antwort ${x} ist drin.`, 'Jetzt heißt es warten, bis Ash die Antworten schließt.'], right: n => ['Richtig.', n === 1 ? 'Plus 1 Punkt.' : `Plus ${n} Punkte.`], part: (n, m) => ['Teilweise richtig.', `Plus ${n} von ${m} Punkten.`],
     wrong: x => ['Leider falsch.', `Du hattest ${x}.`], late: ['Zu spät.', 'Diesmal keine Antwort.'], st: ['Zwischenstand', 'Schau auf den Fernseher.'],
     end: (r, n) => [r ? `Platz ${r}.` : 'Geschafft.', `Danke fürs Mitspielen, ${n}. Jetzt gibt es Torte.`], pts: p => p === 1 ? 'Punkt' : 'Punkte',
     of: n => `Platz von ${n}`, playing: n => `Du spielst als <b>${n}</b>`, rename: 'Name ändern', on: 'verbunden', off: 'verbinde …'},
   en: {title: 'Who knows Ash best?', lead: 'Enter your name. The questions will appear on your phone.', name: 'Your name', ph: 'e.g. Norbert', join: 'Join',
     wait: ['One moment …', 'Connecting.'], lobby: n => [`You're in, ${n}.`, 'Watch the TV. We are starting soon.'],
-    qof: (i, n) => `Question ${i} of ${n}`, left: s => `${s} s left`, multi: 'Several answers are correct. Tap all that apply.', send: 'Send answer',
-    sent: x => [`Answer ${x} is in.`, 'Now wait until Ash closes the answers.'], right: ['Correct.', 'Plus 1 point.'],
+    qof: (i, n) => `Question ${i} of ${n}`, left: s => `${s} s left`, multi: 'Several answers are correct! Tap all that apply. Each right one scores 1 point, each wrong one costs 1.', send: 'Send answer', change: 'Change answer',
+    yours: x => `Your answer: ${x}`, arrived: '· received ✓', sending: '· sending …', canChange: 'You can change it until the answers are closed.',
+    sent: x => [`Answer ${x} is in.`, 'Now wait until Ash closes the answers.'], right: n => ['Correct.', n === 1 ? 'Plus 1 point.' : `Plus ${n} points.`], part: (n, m) => ['Partly right.', `Plus ${n} of ${m} points.`],
     wrong: x => ['Wrong, sorry.', `You picked ${x}.`], late: ['Too late.', 'No answer this time.'], st: ['Standings', 'Watch the TV.'],
     end: (r, n) => [r ? `Place ${r}.` : 'Done.', `Thanks for playing, ${n}. Now it's cake time.`], pts: p => p === 1 ? 'point' : 'points',
     of: n => `place of ${n}`, playing: n => `Playing as <b>${n}</b>`, rename: 'Change name', on: 'connected', off: 'connecting …'},
   fr: {title: 'Qui connaît Ash le mieux ?', lead: 'Entre ton prénom. Les questions arrivent sur ton téléphone.', name: 'Ton prénom', ph: 'p. ex. Guy', join: 'Jouer',
     wait: ['Un instant …', 'Connexion en cours.'], lobby: n => [`C'est parti, ${n}.`, 'Regarde la télé. On commence bientôt.'],
-    qof: (i, n) => `Question ${i} sur ${n}`, left: s => `encore ${s} s`, multi: 'Plusieurs réponses sont correctes. Touche toutes les bonnes.', send: 'Envoyer la réponse',
-    sent: x => [`Réponse ${x} envoyée.`, "Attends maintenant qu'Ash ferme les réponses."], right: ['Bonne réponse.', 'Plus 1 point.'],
+    qof: (i, n) => `Question ${i} sur ${n}`, left: s => `encore ${s} s`, multi: 'Plusieurs réponses sont correctes ! Touche toutes les bonnes. Chaque bonne rapporte 1 point, chaque mauvaise en coûte 1.', send: 'Envoyer la réponse', change: 'Modifier la réponse',
+    yours: x => `Ta réponse : ${x}`, arrived: '· reçue ✓', sending: '· envoi …', canChange: "Tu peux la modifier jusqu'à la fermeture des réponses.",
+    sent: x => [`Réponse ${x} envoyée.`, "Attends maintenant qu'Ash ferme les réponses."], right: n => ['Bonne réponse.', n === 1 ? 'Plus 1 point.' : `Plus ${n} points.`], part: (n, m) => ['En partie juste.', `Plus ${n} point${n > 1 ? 's' : ''} sur ${m}.`],
     wrong: x => ['Raté.', `Tu avais choisi ${x}.`], late: ['Trop tard.', 'Pas de réponse cette fois.'], st: ['Classement', 'Regarde la télé.'],
     end: (r, n) => [r ? `Rang ${r}.` : 'Terminé.', `Merci d'avoir joué, ${n}. Place au gâteau !`], pts: p => p === 1 ? 'point' : 'points',
     of: n => `rang sur ${n}`, playing: n => `Tu joues en tant que <b>${n}</b>`, rename: 'Changer de nom', on: 'connecté', off: 'connexion …'},
@@ -104,6 +109,7 @@ const T = {
 let me; try { me = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 const nav = (navigator.language || 'de').slice(0, 2);
 if (!me || !me.id) me = {id: Math.random().toString(36).slice(2, 12), name: '', v: '', ans: {}};
+me.ansN = me.ansN || {};
 if (!T[me.lang]) me.lang = T[nav] ? nav : 'de';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} };
 const t = () => T[me.lang];
@@ -113,7 +119,7 @@ let st = null, lastKey = '', online = false;
 NET.on('state', s => {
   if (!s || s.sv !== 2) return;   // Reste der alten Version ignorieren
   st = s;
-  if (me.v && s.v !== me.v) me.ans = {};
+  if (me.v && s.v !== me.v) { me.ans = {}; me.ansN = {}; }
   me.v = s.v; save();
   if (me.name && !(s.res && s.res[me.id])) join();
   render();
@@ -154,22 +160,35 @@ function render() {
   if (st.ph === 'lobby') {
     setView('lobby', msg(tt.lobby(esc(me.name))));
   } else if (st.ph === 'q') {
-    if (me.ans[st.qi] != null) {
-      setView('sent' + st.qi + !!st.dl, head + msg(tt.sent(letters(me.ans[st.qi]))));
-    } else if (setView('q' + st.qi + !!st.dl, head + `<p class="qt">${esc(q.q)}</p>` + (q.m ? `<p class="hintm">${tt.multi}</p>` : '') +
+    if (setView('q' + st.qi + !!st.dl, head + `<p class="qt">${esc(q.q)}</p>` + (q.m ? `<p class="hintm">${tt.multi}</p>` : '') +
       q.o.map((o, k) => `<button class="opt" data-k="${k}" type="button"><i>${L[k]}</i><span>${esc(o)}</span><b class="tick">✓</b></button>`).join('') +
-      (q.m ? `<button class="btn" id="send" type="button" disabled>${tt.send}</button>` : ''))) {
+      (q.m ? `<button class="btn" id="send" type="button" disabled>${tt.send}</button>` : '') + '<p class="state" id="state"></p>')) {
+      const saved = me.ans[st.qi];
+      const sel = new Set(saved == null ? [] : [].concat(saved));
+      const opts = [...v.querySelectorAll('.opt')];
+      const paint = () => opts.forEach(b => b.classList.toggle('sel', sel.has(+b.dataset.k)));
+      paint();
       if (q.m) {
-        const sel = new Set();
-        v.querySelectorAll('.opt').forEach(b => b.onclick = () => { const k = +b.dataset.k; sel.has(k) ? sel.delete(k) : sel.add(k); b.classList.toggle('sel', sel.has(k)); $('send').disabled = !sel.size; });
-        $('send').onclick = () => answer([...sel].sort());
-      } else v.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+        syncSend = () => {
+          const b = $('send'); if (!b) return;
+          const cur = me.ans[st.qi], now = [...sel].sort();
+          b.textContent = cur == null ? t().send : t().change;
+          b.disabled = !sel.size || (cur != null && [].concat(cur).join() === now.join()) || isClosed();
+        };
+        opts.forEach(b => b.onclick = () => { if (isClosed()) return; const k = +b.dataset.k; sel.has(k) ? sel.delete(k) : sel.add(k); paint(); syncSend(); });
+        $('send').onclick = () => { answer([...sel].sort()); syncSend(); };
+        syncSend();
+      } else {
+        syncSend = () => {};
+        opts.forEach(b => b.onclick = () => { if (isClosed()) return; sel.clear(); sel.add(+b.dataset.k); paint(); answer(+b.dataset.k); });
+      }
     }
+    stateLine();
   } else if (st.ph === 'rev') {
     const pts = r ? r[2] : -2, mine = me.ans[st.qi];
-    const cls = pts > 0 ? 'ok' : (mine != null ? 'no' : '');
-    const [h, p] = pts > 0 ? tt.right : mine != null ? tt.wrong(letters(mine)) : tt.late;
-    const cs = Array.isArray(q.c) ? q.c : [q.c];
+    const cs = Array.isArray(q.c) ? q.c : [q.c], max = q.m ? cs.length : 1;
+    const cls = pts >= max ? 'ok' : pts > 0 ? 'part' : (mine != null ? 'no' : '');
+    const [h, p] = pts >= max ? tt.right(pts) : pts > 0 ? tt.part(pts, max) : mine != null ? tt.wrong(letters(mine)) : tt.late;
     setView('rev' + st.qi + cls + st.sx, `<div class="round"><span>${tt.qof(st.qi + 1, st.n)}</span></div><div class="verdict ${cls}"><h2>${h}</h2><p>${p}</p></div>
       <div class="sol"><b>${cs.map(k => L[k] + '. ' + esc(q.o[k])).join('<br>')}</b>${st.sx !== false ? esc(q.s) : ''}</div>${scoreBox(r)}`);
   } else if (st.ph === 'st') {
@@ -194,25 +213,31 @@ function tickClock() {
   if (left <= 0) document.querySelectorAll('.opt,#send').forEach(b => b.disabled = true);
 }
 setInterval(tickClock, 250);
+let syncSend = () => {};
+const isClosed = () => !st || st.ph !== 'q' || (st.dl && Date.now() > st.dl + 500);
 function answer(k) {
-  if (!st || st.ph !== 'q' || me.ans[st.qi] != null) return;
-  if (st.dl && Date.now() > st.dl + 500) return;
-  me.ans[st.qi] = k; save();
-  sendAns();
-  render();
+  if (isClosed()) return;
+  me.ans[st.qi] = k; me.ansN[st.qi] = (me.ansN[st.qi] || 0) + 1; save();
+  sendAns(); stateLine();
+}
+const confirmed = () => { const r = st && st.res && st.res[me.id]; return !!(r && r[3] >= (me.ansN[st.qi] || 1)); };
+function stateLine() {
+  const el = $('state'); if (!el || !st || st.ph !== 'q') return;
+  const cur = me.ans[st.qi], tt = t();
+  el.innerHTML = cur == null ? '' : `<b>${tt.yours(letters(cur))}</b> ${confirmed() ? tt.arrived : tt.sending}<br>${tt.canChange}`;
+  syncSend();
 }
 let lastSend = 0;
 function sendAns() {
   if (!st || st.ph !== 'q' || me.ans[st.qi] == null) return;
   lastSend = Date.now();
-  NET.send('answer', {id: me.id, qi: st.qi, k: me.ans[st.qi]});
+  NET.send('answer', {id: me.id, qi: st.qi, k: me.ans[st.qi], n: me.ansN[st.qi] || 1});
 }
 // Nachsenden, bis der Quiz-Bildschirm die Antwort bestätigt (schlechtes Netz, Gerätewechsel).
 setInterval(() => {
   if (!st || st.ph !== 'q' || me.ans[st.qi] == null || Date.now() - lastSend < 2500) return;
   if (st.dl && Date.now() > st.dl + 500) return;
-  const r = st.res && st.res[me.id];
-  if (r && r[3]) return;
+  if (confirmed()) return;
   sendAns();
 }, 1000);
 document.documentElement.lang = me.lang;
